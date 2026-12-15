@@ -1,3 +1,5 @@
+import { argentinaFee } from "./fees.js";
+
 export const clinicalTextOrder = [
   "diferencia-psicologo-psicoanalista-coach",
   "psicoanalisis-online-funciona",
@@ -56,7 +58,7 @@ export const clinicalTexts = {
     "shortTitle": "Psicoanálisis online",
     "description": "Cómo pensar el psicoanálisis online, cuándo puede funcionar y qué lugar tienen el encuadre, la palabra y la continuidad.",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-10-14",
+    "dateModified": "2026-12-15",
     "readingTime": "2 minutos",
     "keywords": [
       "psicoanálisis online",
@@ -90,7 +92,7 @@ export const clinicalTexts = {
       {
         "heading": "Cómo coordinar desde Argentina o el exterior",
         "paragraphs": [
-          "Las sesiones duran 40 minutos. El honorario es de $40.000 ARS para Argentina y USD 35 para exterior. El horario y la forma de pago se acuerdan antes de la primera entrevista.",
+          `Las sesiones duran 40 minutos. El honorario es de ${argentinaFee} ARS para Argentina y USD 35 para exterior. El horario y la forma de pago se acuerdan antes de la primera entrevista.`,
           "Si vivís en otro país, indicá dónde estás y tus horarios posibles al escribir. Revisamos la diferencia horaria y la posibilidad de atención desde ese lugar antes de confirmar. Las entrevistas son en español."
         ]
       }

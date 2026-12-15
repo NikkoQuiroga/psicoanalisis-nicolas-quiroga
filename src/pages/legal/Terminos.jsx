@@ -1,6 +1,7 @@
 import PageMeta from "../../components/PageMeta.jsx";
 // src/pages/legal/Terminos.jsx
 import React from "react";
+import { argentinaFee } from "../../content/fees.js";
 
 export default function Terminos() {
   return (
@@ -26,7 +27,7 @@ export default function Terminos() {
             <h2 className="font-medium text-sumi">2) Agenda y honorarios</h2>
             <p>
               La coordinación de turnos se realiza por formulario o WhatsApp. Honorarios vigentes:
-              <strong> $40.000 ARS</strong> por sesión para Argentina y <strong>USD 35</strong> para exterior.
+              <strong> {argentinaFee} ARS</strong> por sesión para Argentina y <strong>USD 35</strong> para exterior.
               El valor puede actualizarse y se confirma al coordinar el turno.
             </p>
           </section>

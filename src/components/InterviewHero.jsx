@@ -3,6 +3,7 @@ import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { SITE_URL } from "../seo/site.js";
 import WhatsAppLink from "./WhatsAppLink.jsx";
+import { argentinaFee } from "../content/fees.js";
 
 const office = "/media/consultorio-psicoanalisis-olivos-divan.webp";
 const studio = "/media/nicolas-quiroga-estudio-clinico.webp";
@@ -63,7 +64,7 @@ export default function InterviewHero({ variant }) {
             <p>{copy.approach}</p>
             <div className="interview-contact">
               <p>
-                <strong>40 minutos · $40.000 ARS</strong> {isOffice ? "por sesión" : "en Argentina"}
+                <strong>40 minutos · {argentinaFee} ARS</strong> {isOffice ? "por sesión" : "en Argentina"}
                 <span>{isOffice ? "Lunes a viernes de 9 a 21 h" : "USD 35 por sesión desde el exterior"}</span>
               </p>
               <WhatsAppLink placement={`${variant}_hero`}>{copy.action}</WhatsAppLink>

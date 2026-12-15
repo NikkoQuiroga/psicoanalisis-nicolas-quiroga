@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import WhatsAppLink from "./WhatsAppLink.jsx";
 import { whatsAppDraft } from "../utils/wa.js";
+import { argentinaFee } from "../content/fees.js";
 
 export default function AgendaForm({ onlineOnly = false, compact = false }) {
   const [mode, setMode] = useState("");
@@ -16,7 +17,7 @@ export default function AgendaForm({ onlineOnly = false, compact = false }) {
       {!compact && (
         <p className="text-sm leading-relaxed text-sumi/80">
           <strong>40 minutos por sesión</strong> · {onlineOnly ? "Online" : "Olivos u online"}<br />
-          $40.000 ARS en Argentina · USD 35 desde el exterior
+          {argentinaFee} ARS en Argentina · USD 35 desde el exterior
         </p>
       )}
       <WhatsAppLink placement="contact_direct" {...(expanded ? options : { modality: defaultMode })} />

@@ -1,6 +1,7 @@
 import PageMeta from "../../components/PageMeta.jsx";
 // src/pages/legal/Consentimiento.jsx
 import React from "react";
+import { argentinaFee } from "../../content/fees.js";
 
 export default function Consentimiento() {
   return (
@@ -36,7 +37,7 @@ export default function Consentimiento() {
 
           <section>
             <h2 className="font-medium text-sumi">3) Honorarios</h2>
-            <p>Honorarios vigentes: <strong>$40.000 ARS</strong> por sesión para Argentina y <strong>USD 35</strong> para exterior. El valor puede actualizarse y se confirma al coordinar el turno.</p>
+            <p>Honorarios vigentes: <strong>{argentinaFee} ARS</strong> por sesión para Argentina y <strong>USD 35</strong> para exterior. El valor puede actualizarse y se confirma al coordinar el turno.</p>
           </section>
 
           <section>

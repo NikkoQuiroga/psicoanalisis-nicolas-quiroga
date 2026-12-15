@@ -102,28 +102,120 @@
   margin: auto;
   padding: clamp(2.75rem, 6vw, 5.5rem) 1.5rem;
 }
-.home-practice img {
+.practice-photo { position: relative; }
+.practice-photo img {
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 1;
   object-fit: cover;
   object-position: center 26%;
   border-radius: 1.4rem;
 }
+.practice-photo a {
+  position: absolute;
+  inset: auto auto 1rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 2rem;
+  background: #fffbf2;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.practice-photo a:hover { background: var(--paper); }
+#como-empezar { scroll-margin-top: 1.25rem; min-width: 0; }
 .home-practice h2, .home-booking h2 {
   font: 600 clamp(2.35rem, 4.5vw, 3.35rem)/1.08 var(--font-serif);
   letter-spacing: -.035em;
 }
 .home-practice h2 { margin-top: .85rem; }
-.home-practice h2 + p, .home-booking h2 + p {
+.examples { margin-top: 1.6rem; }
+.example-copy { touch-action: pan-y pinch-zoom; }
+.example-label {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--warm);
+  text-transform: uppercase;
+}
+.example-thought, .example-question { margin-top: .45rem; min-height: 2lh; text-wrap: pretty; }
+.example-thought {
+  margin-bottom: 1.25rem;
+  font: italic 400 clamp(1.6rem, 2.4vw, 1.95rem)/1.14 var(--font-serif);
+  color: var(--warm);
+  letter-spacing: -.015em;
+}
+.example-question { font-size: clamp(1rem, 1.4vw, 1.1rem); line-height: 1.55; }
+.example-controls {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  position: relative;
+  margin-top: 1.45rem;
+  padding-top: .9rem;
+  border-top: 1px solid #cdbda9;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.example-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #bca993;
+  border-radius: 50%;
+  color: var(--warm);
+}
+.example-controls button:first-of-type { margin-left: auto; border-color: transparent; }
+.example-controls button:hover { background: #fffaf2; }
+.example-progress {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: #a1603e;
+  transform-origin: left;
+  animation: example-time linear forwards;
+}
+@keyframes example-time { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes example-in { from { opacity: .12; transform: translateY(4px); } }
+.example-exchange { animation: example-in .45s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .example-exchange { animation: none; }
+  .example-progress { display: none; }
+}
+.home-review {
+  padding: clamp(2rem, 4vw, 3.25rem) 1.5rem;
+  text-align: center;
+  background: #f9f3e9;
+  border-top: 1px solid var(--line);
+}
+.home-review blockquote {
+  font: italic 400 clamp(1.7rem, 3vw, 2.35rem)/1.18 var(--font-serif);
+  text-wrap: balance;
+  color: var(--warm);
+}
+.home-review figcaption { margin-top: .55rem; font-size: .87rem; color: var(--soft); }
+.home-review a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 2.75rem;
+  text-underline-offset: .25em;
+}
+.home-review > a { font-weight: 600; font-size: .93rem; }
+.home-review a:hover { text-decoration: underline; }
+.home-booking h2 + p {
   margin-top: .95rem;
   max-width: 29em;
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.65;
   color: #423931;
 }
-.home-practice nav, .home-booking nav { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; margin-top: 1rem; }
-.home-practice nav a, .home-booking nav a {
+.home-booking nav { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; margin-top: 1rem; }
+.home-booking nav a {
   display: inline-flex;
   align-items: center;
   gap: .36rem;
@@ -135,7 +227,7 @@
   text-underline-offset: .3em;
   text-decoration-color: #b68c6b;
 }
-.home-practice nav a:hover, .home-booking nav a:hover { color: var(--color-sumi); }
+.home-booking nav a:hover { color: var(--color-sumi); }
 .home-booking { background: #fffaf2; border-top: 1px solid var(--line); }
 .home-booking #agenda-form { width: min(100%, 24rem); justify-self: center; }
 .home-booking summary { text-align: center; color: var(--warm); padding-block: .65rem; }
@@ -147,6 +239,10 @@
   .home-booking { text-align: center; }
   .home-booking nav { justify-content: center; margin-top: .5rem; }
   .home-booking h2 + p { margin: .5rem auto 0; }
+}
+@media (max-width: 386px), (min-width: 768px) and (max-width: 815px) {
+  .example-thought, .example-question { min-height: 3lh; }
+  .example-controls { gap: .25rem; }
 }
 @media (max-width: 500px) {
   .intro-actions { gap: .55rem; }

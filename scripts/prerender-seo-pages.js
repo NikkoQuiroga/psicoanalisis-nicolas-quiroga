@@ -13,21 +13,22 @@ import { clinicalTextList } from "../src/content/clinicalTexts.js";
 import { SITE_URL } from "../src/seo/site.js";
 
 const updated = "2026-12-14";
+const feeUpdated = "2026-12-15";
 const pages = [
-  ["/", "1.0", "2026-12-15"],
-  ["/psicologo-olivos/", "1.0"],
+  ["/", "1.0", feeUpdated],
+  ["/psicologo-olivos/", "1.0", feeUpdated],
   ["/blog/", "0.85"],
-  ["/psicoanalisis-online/", "0.9"],
-  ["/contacto/", "0.7"],
-  ["/sobrepensamiento-overthinking/", "0.95"],
-  ["/no-puedo-apagar-la-cabeza/", "0.95"],
+  ["/psicoanalisis-online/", "0.9", feeUpdated],
+  ["/contacto/", "0.7", feeUpdated],
+  ["/sobrepensamiento-overthinking/", "0.95", feeUpdated],
+  ["/no-puedo-apagar-la-cabeza/", "0.95", feeUpdated],
   ["/sobre-mi/", "0.8"],
-  ["/faq/", "0.7"],
+  ["/faq/", "0.7", feeUpdated],
   ["/ubicacion/", "0.7"],
   ["/testimonios/", "0.6"],
   ["/legal/politica-de-privacidad/", "0.2", updated, "yearly"],
-  ["/legal/terminos-y-condiciones/", "0.2", "2026-06-20", "yearly"],
-  ["/legal/consentimiento-informado/", "0.2", "2026-06-20", "yearly"],
+  ["/legal/terminos-y-condiciones/", "0.2", feeUpdated, "yearly"],
+  ["/legal/consentimiento-informado/", "0.2", feeUpdated, "yearly"],
   ...[...clinicalTextList, ...storyList].map(item => [item.path, "0.75", item.dateModified, "yearly"]),
 ];
 

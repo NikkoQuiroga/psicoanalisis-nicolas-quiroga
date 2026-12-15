@@ -1,11 +1,14 @@
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, MapPin, Video } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, Video } from "lucide-react";
 import AgendaForm from "../components/AgendaForm.jsx";
 import PageMeta from "../components/PageMeta.jsx";
+import SessionExamples from "../components/SessionExamples.jsx";
 import WhatsAppLink from "../components/WhatsAppLink.jsx";
+import { featuredReview } from "../content/testimonials.js";
 import { SITE_URL } from "../seo/site.js";
+import { argentinaFee } from "../content/fees.js";
 
 const office = "/media/consultorio-psicoanalisis-olivos-divan.webp";
 const alt = "Nicolás Quiroga en su consultorio de Olivos";
@@ -54,22 +57,33 @@ export default function Home() {
         </div>
         <dl className="session-facts" aria-label="Duración y honorarios por sesión">
           <div><dt>Duración</dt><dd>40 minutos</dd></div>
-          <div><dt>Argentina</dt><dd>$40.000 <small>ARS</small></dd></div>
+          <div><dt>Argentina</dt><dd>{argentinaFee} <small>ARS</small></dd></div>
           <div><dt>Exterior</dt><dd>USD 35</dd></div>
         </dl>
       </section>
 
-      <section id="como-empezar" className="home-practice" aria-labelledby="practice-title">
-        <img src={office} alt={alt} width="1024" height="1536" loading="lazy" />
-        <div>
+      <section className="home-practice" aria-labelledby="practice-title">
+        <div className="practice-photo">
+          <img src={office} alt={alt} width="1024" height="1536" loading="lazy" />
+          <Link to="/sobre-mi/">Sobre mí <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <div id="como-empezar">
           <p className="home-eyebrow">Psicoanálisis para adultos</p>
           <h2 id="practice-title">Cómo trabajo</h2>
-          <p>Si me decís «siempre me pasa lo mismo», te voy a preguntar por la última vez que te pasó. Podemos empezar por ahí.</p>
-          <nav aria-label="Conocé a Nicolás">
-            <Link to="/sobre-mi/">Sobre mí <ArrowUpRight size={16} aria-hidden="true" /></Link>
-            <Link to="/testimonios/" id="home-reviews">Opiniones <ArrowUpRight size={16} aria-hidden="true" /></Link>
-          </nav>
+          <SessionExamples />
         </div>
+      </section>
+
+      <section id="home-reviews" className="home-review" aria-label="Opiniones">
+        <figure>
+          <blockquote cite={featuredReview.href}>«{featuredReview.quote}»</blockquote>
+          <figcaption>
+            {featuredReview.name} · <a href={featuredReview.href} target="_blank" rel="noopener noreferrer">
+              {featuredReview.source} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </figcaption>
+        </figure>
+        <Link to="/testimonios/">Ver más opiniones <ArrowRight size={16} aria-hidden="true" /></Link>
       </section>
 
       <section id="agenda" className="home-booking" aria-labelledby="booking-title">

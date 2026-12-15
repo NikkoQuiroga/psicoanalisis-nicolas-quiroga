@@ -4,6 +4,9 @@ import { readFileSync, existsSync } from "node:fs";
 import { SITE_URL, canonicalPath } from "../src/seo/site.js";
 import { phone, modalityForPath, whatsAppURL, whatsAppDraft } from "../src/utils/wa.js";
 import { checkContact, entryPoints } from "../scripts/check-contact.js";
+import { argentinaFee } from "../src/content/fees.js";
+import { sessionExamples } from "../src/content/sessionExamples.js";
+import { featuredReview, testimonials } from "../src/content/testimonials.js";
 
 const read = file => readFileSync("dist" + file, "utf8");
 const page = path => read(path + "index.html");
@@ -36,12 +39,28 @@ test("La portada carga el diseño, los honorarios y el contacto antes de abrir l
   const sheets = Array.from(home.matchAll(/<link rel="stylesheet"[^>]+href="([^"]+)"/g), m => read(m[1]));
   assert.ok(sheets.some(css => css.includes(".home-intro")));
   const intro = home.match(/<section class="home-intro".*?<\/section>/s)[0];
-  for (const text of ["40 minutos", "$40.000", "USD 35", 'href="/#como-empezar"', 'data-wa-location="home_hero"']) {
+  for (const text of ["40 minutos", argentinaFee, "USD 35", 'href="/#como-empezar"', 'data-wa-location="home_hero"']) {
     assert.ok(intro.includes(text), text);
   }
   const booking = home.match(/<section id="agenda".*?<\/section>/s)[0];
   assert.match(booking, /data-wa-location="contact_direct".*<details[^>]*>.*data-wa-location="availability_form"/s);
   assert.doesNotMatch(booking, /<details[^>]* open/);
+});
+
+test("La portada muestra un solo ejemplo y atribuye la opinión a su fuente sin JavaScript", () => {
+  const home = page("/");
+  assert.equal(sessionExamples.length, 15);
+  assert.equal(new Set(sessionExamples.map(item => item.thought)).size, sessionExamples.length);
+  assert.ok(sessionExamples.every(item => item.question.endsWith("?")));
+  assert.deepEqual(sessionExamples.filter(item => home.includes(item.thought)), [sessionExamples[0]]);
+  assert.ok(home.includes(sessionExamples[0].question));
+
+  const review = home.match(/<section id="home-reviews".*?<\/section>/s)[0];
+  const { name, source, href, quote } = featuredReview;
+  assert.ok(testimonials.some(item => item.name === name && item.source === source && item.quote.includes(quote)));
+  for (const text of [name, source, quote, `href="${href}"`, 'href="/testimonios/"']) {
+    assert.ok(review.includes(text), text);
+  }
 });
 
 test("Sitemap, contenido, metadatos, enlaces internos y datos estructurados", () => {
@@ -53,6 +72,9 @@ test("Sitemap, contenido, metadatos, enlaces internos y datos estructurados", ()
     const path = new URL(url).pathname;
     assert.equal(SITE_URL + canonicalPath(path), url);
     const html = page(path);
+    for (const amount of html.match(/\$\d{1,3}(?:\.\d{3})+/g) || []) {
+      assert.equal(amount, argentinaFee, "Honorario incorrecto en " + path);
+    }
     const head = html.split("</head>")[0];
     assert.ok(html.includes('data-path="' + path + '"'), path);
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);

@@ -41,11 +41,11 @@ function PageLoader() {
 // Run only after the selected lazy page is on screen, so legacy /#agenda
 // links can find the target even on a cold start.
 function RoutePosition() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useLayoutEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   useEffect(() => { trackPage(pathname); }, [pathname]);
   return null;
 }

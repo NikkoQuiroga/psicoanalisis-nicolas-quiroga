@@ -47,8 +47,12 @@ export const reviewProfiles = [
   { name: "BuscoPsi", rating: "5/5", count: "4 reseñas", href: "https://buscopsi.com/psicologo/nicolas-quiroga/" },
   { name: "Doctoralia", rating: "5/5", count: "2 opiniones", href: "https://www.doctoraliar.com/perfil/nicolas-quiroga#profile-reviews" },
 ];
+export const featuredReview = {
+  name: "Francisca", source: "Doctoralia", href: reviewProfiles[1].href,
+  quote: "Un espacio muy cuidado el de Nicolás.",
+};
 export const reviewHighlights = [
   { name: "P.", source: "BuscoPsi", href: reviewProfiles[0].href, quote: "Un excelente profesional. El unico que supo escucharme diria." },
-  { name: "Francisca", source: "Doctoralia", href: reviewProfiles[1].href, quote: "Un espacio muy cuidado el de Nicolás." },
+  featuredReview,
   { name: "Jacqueline", source: "BuscoPsi", href: reviewProfiles[0].href, quote: "Nicolás es un analista muy avispado con intervenciones muy certeras." },
 ];

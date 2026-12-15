@@ -1,3 +1,5 @@
+import { argentinaFee } from "./fees.js";
+
 // Shared by the visible FAQ and its generated HTML / structured data.
 export const faqCategories = [
   {
@@ -38,7 +40,7 @@ export const faqCategories = [
       },
       {
         q: "¿Cuánto cuesta y cómo se paga?",
-        a: "El honorario es de $40.000 ARS por sesión para Argentina y USD 35 para exterior. La forma de pago se acuerda por WhatsApp antes de la primera entrevista, también cuando consultás desde otro país.",
+        a: `El honorario es de ${argentinaFee} ARS por sesión para Argentina y USD 35 para exterior. La forma de pago se acuerda por WhatsApp antes de la primera entrevista, también cuando consultás desde otro país.`,
       },
       {
         q: "¿Atendés por obra social o prepaga?",

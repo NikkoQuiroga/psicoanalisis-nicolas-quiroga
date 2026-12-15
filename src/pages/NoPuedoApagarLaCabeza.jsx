@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import AgendaForm from "../components/AgendaForm.jsx";
+import { argentinaFee } from "../content/fees.js";
 
 const errors = [
   {
@@ -102,7 +103,7 @@ export default function NoPuedoApagarLaCabeza() {
             </div>
             <div className="mt-6 grid max-w-xl gap-2 sm:grid-cols-3">
               {[
-                ["$40.000", "honorario Argentina"],
+                [argentinaFee, "honorario Argentina"],
                 ["40 min", "sesión"],
                 ["Olivos/online", "modalidad"],
               ].map(([strong, small]) => (
@@ -284,7 +285,7 @@ export default function NoPuedoApagarLaCabeza() {
               </p>
             </div>
             <h2 className="h-serif mt-3 text-3xl font-semibold">
-              $40.000 ARS por sesión.
+              {argentinaFee} ARS por sesión.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-sumi/70">
               Lo pongo visible para que no tengas que escribir solo para preguntar
