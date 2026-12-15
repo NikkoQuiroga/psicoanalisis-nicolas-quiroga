@@ -18,8 +18,8 @@ async function read(path) {
 
 async function verify() {
   const home = await read("/");
-  if (!home.includes('data-wa-location="home_hero"') || !home.includes("Si ya le di mil vueltas")) {
-    console.log("Todavía no se ve la nueva portada de primera entrevista en el dominio.");
+  if (!home.includes('class="home-intro"') || !home.includes('class="session-facts"')) {
+    console.log("Todavía no se ve la portada breve con los honorarios en el dominio.");
     process.exitCode = 2;
     return;
   }

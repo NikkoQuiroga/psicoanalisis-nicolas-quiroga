@@ -5,6 +5,7 @@ import { HelmetProvider } from "@dr.pogodin/react-helmet";
 import { startMeasurement } from "./analytics/events.js";
 import App from "./App.jsx";
 import "./index.css";
+import "./pages/Home.css";
 
 const app = (
   <React.StrictMode>

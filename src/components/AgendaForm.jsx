@@ -2,27 +2,34 @@ import React, { useState } from "react";
 import WhatsAppLink from "./WhatsAppLink.jsx";
 import { whatsAppDraft } from "../utils/wa.js";
 
-export default function AgendaForm({ onlineOnly = false }) {
+export default function AgendaForm({ onlineOnly = false, compact = false }) {
   const [mode, setMode] = useState("");
   const [period, setPeriod] = useState("");
   const [timing, setTiming] = useState("");
-  const modality = onlineOnly ? "online" : mode || "unspecified";
+  const [expanded, setExpanded] = useState(false);
+  const defaultMode = onlineOnly ? "online" : "unspecified";
+  const modality = mode || defaultMode;
   const options = { modality, period, timing };
 
   return (
-    <div className="grid min-w-0 gap-4">
-      <p className="text-sm leading-relaxed text-sumi/80">
-        <strong>40 minutos por sesión</strong> · {onlineOnly ? "Online" : "Olivos u online"}<br />
-        $40.000 ARS en Argentina · USD 35 desde el exterior
-      </p>
-      <WhatsAppLink placement="contact_direct" modality={onlineOnly ? "online" : "unspecified"} />
-      <p className="text-sm leading-relaxed text-sumi/75">
-        Se abre un mensaje que podés editar. Tocá <strong>Enviar</strong> en WhatsApp para que me llegue.
-        El turno se confirma cuando acordamos un horario.
-      </p>
-      <details className="js-only min-w-0 border-t border-black/15 pt-4">
+    <div className={compact ? "grid min-w-0 gap-2" : "grid min-w-0 gap-4"}>
+      {!compact && (
+        <p className="text-sm leading-relaxed text-sumi/80">
+          <strong>40 minutos por sesión</strong> · {onlineOnly ? "Online" : "Olivos u online"}<br />
+          $40.000 ARS en Argentina · USD 35 desde el exterior
+        </p>
+      )}
+      <WhatsAppLink placement="contact_direct" {...(expanded ? options : { modality: defaultMode })} />
+      {!compact && (
+        <p className="text-sm leading-relaxed text-sumi/75">
+          Se abre un mensaje que podés editar. Tocá <strong>Enviar</strong> en WhatsApp para que me llegue.
+          El turno se confirma cuando acordamos un horario.
+        </p>
+      )}
+      <details className={compact ? "js-only min-w-0" : "js-only min-w-0 border-t border-black/15 pt-4"}
+        onToggle={event => setExpanded(event.currentTarget.open)}>
         <summary className="cursor-pointer text-sm font-semibold">
-          {onlineOnly ? "Agregar horarios al mensaje" : "Agregar modalidad u horarios al mensaje"} (opcional)
+          {compact ? "Agregar mis preferencias" : onlineOnly ? "Agregar horarios al mensaje (opcional)" : "Agregar modalidad u horarios al mensaje (opcional)"}
         </summary>
         <div className="mt-4 grid min-w-0 gap-4 text-sm">
           {!onlineOnly && (
@@ -60,9 +67,11 @@ export default function AgendaForm({ onlineOnly = false }) {
           <WhatsAppLink placement="availability_form" {...options}>Abrir en WhatsApp</WhatsAppLink>
         </div>
       </details>
-      <p className="text-xs leading-relaxed text-sumi/70">
-        Este espacio no funciona como guardia. En caso de riesgo inmediato, acudí a una guardia o contactá emergencias.
-      </p>
+      {!compact && (
+        <p className="text-xs leading-relaxed text-sumi/70">
+          Este espacio no funciona como guardia. En caso de riesgo inmediato, acudí a una guardia o contactá emergencias.
+        </p>
+      )}
     </div>
   );
 }

@@ -14,7 +14,7 @@ import { SITE_URL } from "../src/seo/site.js";
 
 const updated = "2026-12-14";
 const pages = [
-  ["/", "1.0"],
+  ["/", "1.0", "2026-12-15"],
   ["/psicologo-olivos/", "1.0"],
   ["/blog/", "0.85"],
   ["/psicoanalisis-online/", "0.9"],

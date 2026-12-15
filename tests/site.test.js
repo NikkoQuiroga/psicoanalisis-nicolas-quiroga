@@ -31,6 +31,19 @@ test("La primera entrevista es accesible desde cada página de entrada sin JavaS
   assert.match(read("/medicion.html"), /name="robots" content="noindex/);
 });
 
+test("La portada carga el diseño, los honorarios y el contacto antes de abrir las preferencias", () => {
+  const home = page("/");
+  const sheets = Array.from(home.matchAll(/<link rel="stylesheet"[^>]+href="([^"]+)"/g), m => read(m[1]));
+  assert.ok(sheets.some(css => css.includes(".home-intro")));
+  const intro = home.match(/<section class="home-intro".*?<\/section>/s)[0];
+  for (const text of ["40 minutos", "$40.000", "USD 35", 'href="/#como-empezar"', 'data-wa-location="home_hero"']) {
+    assert.ok(intro.includes(text), text);
+  }
+  const booking = home.match(/<section id="agenda".*?<\/section>/s)[0];
+  assert.match(booking, /data-wa-location="contact_direct".*<details[^>]*>.*data-wa-location="availability_form"/s);
+  assert.doesNotMatch(booking, /<details[^>]* open/);
+});
+
 test("Sitemap, contenido, metadatos, enlaces internos y datos estructurados", () => {
   assert.ok(urls.length >= 24);
   assert.equal(new Set(urls).size, urls.length);

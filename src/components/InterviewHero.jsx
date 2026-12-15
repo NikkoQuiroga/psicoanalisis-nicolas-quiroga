@@ -8,20 +8,6 @@ const office = "/media/consultorio-psicoanalisis-olivos-divan.webp";
 const studio = "/media/nicolas-quiroga-estudio-clinico.webp";
 
 const variants = {
-  home: {
-    title: "Psicólogo en Olivos y online | Lic. Nicolás Quiroga",
-    description: "Psicólogo UBA y psicoanalista para adultos. Consultorio en Olivos y atención online. Conocé cómo trabajo el sobrepensamiento, los honorarios y los horarios.",
-    image: office,
-    label: "Psicólogo en Olivos y online",
-    intro: "Si ya le di mil vueltas,",
-    emphasis: "¿de qué me sirve hablarlo?",
-    scene: "Te acostás y se te ocurre la respuesta justa para una charla que terminó hace horas. Y ahí empieza todo de nuevo.",
-    lead: "Podemos empezar por esa charla.",
-    question: "¿Qué te hubiera gustado que esa persona entendiera de vos?",
-    approach: "Conocí el sobrepensamiento antes de estudiarlo. Sé lo que cansa. Para saber cómo te pasa a vos, necesito escucharte.",
-    action: "Consultar por WhatsApp",
-    note: "Podés preguntarme por horarios sin contarme nada personal.",
-  },
   olivos: {
     title: "Psicólogo en Olivos, Vicente López | Nicolás Quiroga",
     description: "Atención psicológica presencial para adultos cerca de la estación Olivos. Conocé el consultorio, cómo es la primera entrevista, horarios y honorarios.",

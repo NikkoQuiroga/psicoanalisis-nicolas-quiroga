@@ -1,26 +1,39 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
+const additionalLinks = [
+  ["Psicólogo en Olivos", "/psicologo-olivos/"],
+  ["Psicoanálisis online", "/psicoanalisis-online/"],
+  ["Sobre mí", "/sobre-mi/"],
+  ["Sobrepensamiento", "/sobrepensamiento-overthinking/"],
+  ["No puedo apagar la cabeza", "/no-puedo-apagar-la-cabeza/"],
+  ["Textos clínicos", "/blog/"],
+  ["Términos y condiciones", "/legal/terminos-y-condiciones/"],
+  ["Consentimiento informado", "/legal/consentimiento-informado/"],
+];
 
-export default function Footer(){
-return (
-<footer className="border-t border-black/5 bg-white/60">
-<div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-6 text-sm text-sumi/70 md:flex-row md:items-center md:justify-between">
-<p suppressHydrationWarning>© {new Date().getFullYear()} Nicolás Quiroga — Psicólogo en Olivos y psicoanalista clínico. Confidencialidad y ética profesional.</p>
-<nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-sumi/70">
-  <Link className="hover:text-sumi" to="/sobrepensamiento-overthinking/">Sobrepensamiento</Link>
-  <Link className="hover:text-sumi" to="/no-puedo-apagar-la-cabeza/">No puedo apagar la cabeza</Link>
-  <Link className="hover:text-sumi" to="/psicologo-olivos/">Psicólogo en Olivos</Link>
-  <Link className="hover:text-sumi" to="/psicoanalisis-online/">Psicoanálisis online</Link>
-  <Link className="hover:text-sumi" to="/blog/">Textos clínicos</Link>
-  <Link className="hover:text-sumi" to="/sobre-mi/">Sobre mí</Link>
-  <Link className="hover:text-sumi" to="/contacto/">Contacto</Link>
-  <Link className="hover:text-sumi" to="/faq/">Preguntas frecuentes</Link>
-  <Link className="hover:text-sumi" to="/legal/politica-de-privacidad/">Política de privacidad</Link>
-  <Link className="hover:text-sumi" to="/legal/terminos-y-condiciones/">Términos y condiciones</Link>
-  <Link className="hover:text-sumi" to="/legal/consentimiento-informado/">Consentimiento informado</Link>
-</nav>
-</div>
-</footer>
-);
+export default function Footer() {
+  const { pathname } = useLocation();
+  return (
+    <footer className="border-t border-black/10 bg-white/60">
+      <div className="mx-auto max-w-5xl px-4 py-5 text-center text-sm text-sumi/80">
+        <nav aria-label="Información" className="flex flex-wrap items-center justify-center gap-x-5 md:gap-x-8">
+          <Link className="py-3 hover:underline" to="/faq/">Preguntas frecuentes</Link>
+          <Link className="py-3 hover:underline" to="/contacto/">Contacto</Link>
+          <Link className="py-3 hover:underline" to="/legal/politica-de-privacidad/">Privacidad</Link>
+        </nav>
+        <details key={pathname}>
+          <summary className="mx-auto w-fit py-3 font-semibold text-moss">Más enlaces</summary>
+          <nav aria-label="Otras páginas" className="grid gap-x-6 py-2 sm:grid-cols-2 md:grid-cols-4">
+            {additionalLinks.map(([label, href]) => (
+              <Link key={href} className="py-3 hover:underline" to={href}>{label}</Link>
+            ))}
+          </nav>
+        </details>
+        <p className="mt-3 text-xs text-sumi/65" suppressHydrationWarning>
+          © {new Date().getFullYear()} Nicolás Quiroga · M.N. 59.272
+        </p>
+      </div>
+    </footer>
+  );
 }

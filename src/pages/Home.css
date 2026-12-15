@@ -1,0 +1,168 @@
+/* Portada */
+.home-intro {
+  background: #fbf7ef;
+  text-align: center;
+  color: #28221e;
+}
+.intro-content {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2rem, 6svh, 5.25rem) 1rem clamp(2.25rem, 6.5svh, 5.5rem);
+}
+.intro-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/media/suminagashi-papel.webp") center / cover;
+  opacity: .08;
+  mask-image: linear-gradient(100deg, black, transparent 34%, transparent 66%, black);
+}
+.intro-label {
+  color: var(--warm);
+  font-size: clamp(.69rem, 2.8vw, .8rem);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.home-intro h1 {
+  margin-top: clamp(1.25rem, 3.3svh, 2.25rem);
+  font: 600 clamp(1.875rem, 9.65vw, 5.4rem)/1.04 var(--font-serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.home-intro h1 em {
+  display: block;
+  font-weight: 400;
+  color: var(--warm);
+}
+.intro-line {
+  display: block;
+  width: min(100%, 38rem);
+  height: auto;
+  margin: clamp(1rem, 3.2svh, 2.6rem) auto;
+  color: #ae6940;
+}
+.intro-line path { vector-effect: non-scaling-stroke; }
+.intro-answer {
+  max-width: 25em;
+  margin-inline: auto;
+  text-wrap: balance;
+  font-size: clamp(1rem, 1.5vw, 1.17rem);
+  line-height: 1.55;
+  color: #44392e;
+}
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: clamp(1.5rem, 4svh, 2.75rem);
+}
+.intro-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  gap: .5rem;
+  padding: .75rem 1.5rem;
+  font-size: .98rem;
+  font-weight: 600;
+  border-radius: 3rem;
+}
+.intro-more { border: 1px solid #957b66; transition: background-color .18s; }
+.intro-more:hover { background: #f0e4d4; }
+.session-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: clamp(1.25rem, 3.2svh, 2rem) max(.5rem, (100% - 58rem) / 2);
+  background: #342822;
+  color: #fffbf2;
+}
+.session-facts div + div { border-left: 1px solid #f2d6b740; }
+.session-facts dt {
+  font-size: clamp(.61rem, 2.45vw, .73rem);
+  font-weight: 600;
+  color: #e0be97;
+  text-transform: uppercase;
+  letter-spacing: .125em;
+}
+.session-facts dd {
+  margin-top: .45rem;
+  font: 400 clamp(1.22rem, 5.8vw, 2rem)/1 var(--font-serif);
+  letter-spacing: -.02em;
+}
+.session-facts small { font-size: .6em; }
+.home-practice, .home-booking > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  max-width: 65rem;
+  margin: auto;
+  padding: clamp(2.75rem, 6vw, 5.5rem) 1.5rem;
+}
+.home-practice img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center 26%;
+  border-radius: 1.4rem;
+}
+.home-practice h2, .home-booking h2 {
+  font: 600 clamp(2.35rem, 4.5vw, 3.35rem)/1.08 var(--font-serif);
+  letter-spacing: -.035em;
+}
+.home-practice h2 { margin-top: .85rem; }
+.home-practice h2 + p, .home-booking h2 + p {
+  margin-top: .95rem;
+  max-width: 29em;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.65;
+  color: #423931;
+}
+.home-practice nav, .home-booking nav { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; margin-top: 1rem; }
+.home-practice nav a, .home-booking nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .36rem;
+  min-height: 2.75rem;
+  font-size: .93rem;
+  font-weight: 600;
+  color: var(--warm);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: #b68c6b;
+}
+.home-practice nav a:hover, .home-booking nav a:hover { color: var(--color-sumi); }
+.home-booking { background: #fffaf2; border-top: 1px solid var(--line); }
+.home-booking #agenda-form { width: min(100%, 24rem); justify-self: center; }
+.home-booking summary { text-align: center; color: var(--warm); padding-block: .65rem; }
+.home-booking details[open] { text-align: left; }
+
+@media (max-width: 767px) {
+  .home-practice, .home-booking > div { grid-template-columns: 1fr; max-width: 33rem; gap: 1.75rem; }
+  .home-practice img { aspect-ratio: 1.7; object-position: center 25%; }
+  .home-booking { text-align: center; }
+  .home-booking nav { justify-content: center; margin-top: .5rem; }
+  .home-booking h2 + p { margin: .5rem auto 0; }
+}
+@media (max-width: 500px) {
+  .intro-actions { gap: .55rem; }
+  .intro-actions a { min-height: 3.1rem; padding-inline: .85rem; font-size: .88rem; gap: .35rem; letter-spacing: -.02em; }
+  .intro-line path { stroke-width: 1.2; }
+}
+@media (max-width: 410px) {
+  .intro-verb { display: none; }
+  .intro-actions a { padding-inline: clamp(.95rem, 5.5vw, 1.5rem); }
+}
+@media (max-width: 379px) {
+  .intro-label { letter-spacing: .1em; }
+  .session-facts dt { letter-spacing: .06em; }
+}
+@media (min-width: 768px) and (max-height: 740px) {
+  .intro-content { padding-block: 2.1rem; }
+  .home-intro h1 { font-size: clamp(3.8rem, 9.5svh, 4.4rem); }
+  .intro-line { width: 31rem; }
+}
