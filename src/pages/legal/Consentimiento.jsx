@@ -1,14 +1,14 @@
+import PageMeta from "../../components/PageMeta.jsx";
 // src/pages/legal/Consentimiento.jsx
 import React from "react";
-import { Helmet } from "@dr.pogodin/react-helmet";
 
 export default function Consentimiento() {
   return (
     <>
-      <Helmet>
-        <title>Consentimiento informado — Nicolás Quiroga</title>
-        <meta name="description" content="Marco de trabajo, confidencialidad y condiciones de la atención psicológica." />
-      </Helmet>
+      <PageMeta
+        title="Consentimiento informado — Nicolás Quiroga"
+        description="Marco de trabajo, confidencialidad y condiciones de la atención psicológica."
+      />
 
       <section className="mx-auto w-full max-w-3xl px-5 py-10">
         <h1 className="h-serif text-3xl font-semibold">Consentimiento informado</h1>

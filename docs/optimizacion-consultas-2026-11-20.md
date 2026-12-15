@@ -1,5 +1,7 @@
 # Optimización de consultas — 20 de noviembre de 2026
 
+> Registro histórico. Para la publicación y la medición actuales, consultá la [guía de la VPS](../deploy/README.md). Ahora las páginas usan barra final y el evento es `whatsapp_click`.
+
 ## Implementación
 
 Portada reducida a presentación, motivos de consulta, primera entrevista, modalidades, formación breve y contacto. Las historias personales, meditaciones y textos conservan sus páginas y enlaces desde Sobre mí y el pie. Se conservaron honorarios y credenciales existentes.

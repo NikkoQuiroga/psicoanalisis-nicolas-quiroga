@@ -1,3 +1,5 @@
+import PageMeta from "../components/PageMeta.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { motion } from "framer-motion";
@@ -9,12 +11,11 @@ const fadeUp = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } };
 export default function Ubicacion() {
   return (
     <>
+      <PageMeta
+        title="Psicólogo en Olivos | Ubicación del consultorio — Nicolás Quiroga"
+        description="Consultorio de Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico. Atención presencial en Vicente López y sesiones online."
+      />
       <Helmet>
-        <title>Psicólogo en Olivos | Ubicación del consultorio — Nicolás Quiroga</title>
-        <meta
-          name="description"
-          content="Consultorio de Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico. Atención presencial en Vicente López y sesiones online."
-        />
         <meta
           name="keywords"
           content="psicólogo Olivos, psicologo olivos, psicólogo Vicente López, psicoanalista en Olivos, psicoanálisis online Argentina, sobrepensamiento, ansiedad"
@@ -29,7 +30,7 @@ export default function Ubicacion() {
             initial="hidden"
             animate="show"
           >
-            Psicólogo en Olivos: consultorio y modalidad online
+            Mi consultorio en Olivos y la atención online
           </motion.h1>
           <motion.p
             className="mt-2 text-sumi/75 max-w-prose"
@@ -147,12 +148,7 @@ export default function Ubicacion() {
               Si querés consultar disponibilidad o resolver dudas puntuales,
               escribime por WhatsApp.
             </p>
-            <a
-              href="/contacto"
-              className="mt-4 inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 text-sm hover:bg-white/90"
-            >
-              Ir a contacto
-            </a>
+            <div className="mt-4"><WhatsAppLink placement="location_footer">Consultar horarios en Olivos por WhatsApp</WhatsAppLink></div>
           </div>
         </div>
       </Section>

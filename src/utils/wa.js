@@ -1,23 +1,27 @@
-export function buildWhatsAppURL({ data }){
-const phone = import.meta.env.VITE_WHATSAPP || "5491161402223";
-const params = new URLSearchParams(window.location.search);
-const utm = Object.fromEntries(params.entries());
-const lines = [
-"Hola Nicolás, quiero coordinar una sesión.",
-`Nombre: ${data.name || '-'}`,
-`Contacto: ${data.contact || '-'}`,
-`Motivo: ${data.reason || '-'}`,
-`Urgencia: ${data.urgency || '-'}`,
-`Franja: ${data.slot || '-'}`,
-`Modalidad: ${data.mode || 'Online'}`,
-`Edad: ${data.age || '-'}`,
-`Riesgo actual/urgencia: ${data.risk || '-'}`,
-`Confirmo honorarios: ${data.isAR ? `$${Number(40000).toLocaleString('es-AR')} ARS` : `USD 35`}`,
-data.note ? `Nota: ${data.note}` : null,
-`Ciudad: ${data.city || '-'}`,
-`País: ${data.country || '-'}`,
-`TZ: ${data.tz || '-'}`,
-`UTM: ${JSON.stringify(utm)}`,
-].filter(Boolean);
-return `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+// One number and one set of drafts for every entry point, including static HTML.
+export const phone = import.meta.env?.VITE_WHATSAPP || "5491161402223";
+
+export function modalityForPath(pathname) {
+  switch (pathname.replace(/\/+$/, "")) {
+    case "/psicoanalisis-online":
+      return "online";
+    case "/psicologo-olivos":
+    case "/ubicacion":
+      return "presencial";
+    default:
+      return "unspecified";
+  }
+}
+
+export function whatsAppDraft({ modality, period, timing } = {}) {
+  const where = modality === "presencial" ? " en Olivos" : modality === "online" ? " online" : "";
+  return [
+    `Hola Nicolás, ¿qué horarios tenés para una primera entrevista${where}?`,
+    period && `Me queda mejor la ${period.toLowerCase()} (hora de Argentina).`,
+    timing,
+  ].filter(Boolean).join("\n");
+}
+
+export function whatsAppURL(options) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(whatsAppDraft(options))}`;
 }

@@ -1,53 +1,25 @@
+import PageMeta from "../components/PageMeta.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 import { SITE_URL } from "../seo/site.js";
-import React, { useState } from "react";
+import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { Link } from "react-router-dom";
-import { ChevronDown, MessageCircle, ArrowRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 import { faqCategories as categories } from "../content/faq.js";
 
 function AccordionItem({ q, a }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-black/6 last:border-0">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-start justify-between gap-4 py-5 text-left group"
-        aria-expanded={open}
-      >
-        <span className="text-sm font-medium text-sumi/90 group-hover:text-sumi transition-colors leading-snug">
-          {q}
-        </span>
-        <ChevronDown
-          size={16}
-          className={[
-            "shrink-0 mt-0.5 text-sumi/40 transition-transform duration-200",
-            open ? "rotate-180" : "",
-          ].join(" ")}
-        />
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <p className="pb-5 text-sm text-sumi/70 leading-relaxed">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    <details className="border-b border-black/10 last:border-0">
+      <summary className="cursor-pointer py-5 font-medium leading-snug">{q}</summary>
+      <p className="pb-5 leading-relaxed text-sumi/80">{a}</p>
+    </details>
   );
 }
 
 export default function FAQ() {
-  const phone = import.meta.env.VITE_WHATSAPP || "5491161402223";
   const site = SITE_URL;
-  const url = `${site}/faq`;
+  const url = `${site}/faq/`;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -68,13 +40,11 @@ export default function FAQ() {
 
   return (
     <>
+      <PageMeta
+        title="Preguntas frecuentes | Psicólogo en Olivos — Nicolás Quiroga"
+        description="Preguntas frecuentes sobre atención psicológica y psicoanálisis con Nicolás Quiroga en Olivos y online: modalidad, honorarios, confidencialidad y encuadre."
+      />
       <Helmet>
-        <title>Preguntas frecuentes | Psicólogo en Olivos — Nicolás Quiroga</title>
-        <meta
-          name="description"
-          content="Preguntas frecuentes sobre atención psicológica y psicoanálisis con Nicolás Quiroga en Olivos y online: modalidad, honorarios, confidencialidad y encuadre."
-        />
-        <link rel="canonical" href={url} />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
@@ -90,14 +60,7 @@ export default function FAQ() {
           <p className="text-base text-sumi/65 max-w-xl leading-relaxed">
             Todo lo que necesitás saber antes de tu primera sesión. Si algo no
             está acá,{" "}
-            <a
-              href={`https://wa.me/${phone}`}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2 hover:text-sumi transition-colors"
-            >
-              escribime por WhatsApp
-            </a>
+            <WhatsAppLink placement="faq_intro" className="inline-flex items-center gap-1 underline underline-offset-4">escribime por WhatsApp</WhatsAppLink>
             .
           </p>
         </div>
@@ -127,23 +90,16 @@ export default function FAQ() {
               ¿Todo claro?
             </p>
             <p className="text-lg font-medium leading-snug">
-              Agendá tu primera sesión
+              Consultá por una primera entrevista
             </p>
             <p className="text-sm text-washi/65 mt-1">
               Conversamos sobre tu consulta y cómo seguir.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a
-              href={`https://wa.me/${phone}?text=${encodeURIComponent("Hola Nicolás, ¿coordinamos una sesión?")}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-gold text-sumi text-sm font-medium hover:bg-gold2 transition-colors"
-            >
-              <MessageCircle size={15} /> WhatsApp
-            </a>
+            <WhatsAppLink placement="faq_footer" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-gold text-sumi text-sm font-medium hover:bg-gold2">WhatsApp</WhatsAppLink>
             <Link
-              to="/contacto"
+              to="/contacto/"
               className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 border border-washi/20 text-washi/80 text-sm hover:bg-white/10 transition-colors"
             >
               Consultar horarios <ArrowRight size={14} />

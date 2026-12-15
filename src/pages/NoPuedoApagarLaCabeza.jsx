@@ -1,5 +1,6 @@
+import PageMeta from "../components/PageMeta.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 import React from "react";
-import { Helmet } from "@dr.pogodin/react-helmet";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -7,8 +8,6 @@ import {
   CalendarDays,
   ExternalLink,
   GraduationCap,
-  MessageCircle,
-  Sparkles,
   Star,
   TimerReset,
 } from "lucide-react";
@@ -59,19 +58,13 @@ const reviewSnippets = [
   },
 ];
 
-const whatsAppHref =
-  "https://wa.me/5491161402223?text=Hola%20Nicol%C3%A1s%2C%20le%C3%AD%20sobre%20sobrepensamiento%20en%20tu%20sitio%20y%20quiero%20consultar.";
-
 export default function NoPuedoApagarLaCabeza() {
   return (
     <>
-      <Helmet>
-        <title>No podés apagar la cabeza | Psicólogo en Olivos y online</title>
-        <meta
-          name="description"
-          content="Psicólogo en Olivos y online para sobrepensamiento, ansiedad e insomnio. Psicoanálisis clínico con recursos de mindfulness y meditación cuando ayudan."
-        />
-      </Helmet>
+      <PageMeta
+        title="No podés apagar la cabeza | Psicólogo en Olivos y online"
+        description="Psicólogo en Olivos y online para sobrepensamiento, ansiedad e insomnio. Psicoanálisis clínico con recursos de mindfulness y meditación cuando ayudan."
+      />
 
       <section className="relative overflow-hidden border-b border-black/10 bg-[#F1E9DC] text-sumi">
         <img
@@ -91,12 +84,11 @@ export default function NoPuedoApagarLaCabeza() {
               Psicólogo en Olivos y online · sobrepensamiento
             </div>
             <h1 className="h-serif mt-4 text-5xl font-semibold leading-[0.96] md:text-7xl">
-              Si no podés apagar la cabeza, el problema no es que pensás mucho.
+              ¿Qué pasa cuando intentás apagar la cabeza?
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-sumi/75 md:text-lg">
-              El problema es que pensar se volvió la manera de intentar controlar todo:
-              lo que dijiste, lo que va a pasar, lo que el otro quiso decir, lo que
-              deberías haber hecho distinto.
+              Tal vez repasás lo que dijiste, lo que el otro quiso decir o lo que podrías
+              haber hecho distinto. ¿En qué momento pensar en eso empezó a quitarte el descanso?
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -106,15 +98,7 @@ export default function NoPuedoApagarLaCabeza() {
                 Ver primera entrevista
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <a
-                href={whatsAppHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/55 px-5 py-3 text-sm font-semibold text-sumi"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp
-              </a>
+              <WhatsAppLink placement="landing_hero" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/55 px-5 py-3 text-sm font-semibold text-sumi">Consultar por WhatsApp</WhatsAppLink>
             </div>
             <div className="mt-6 grid max-w-xl gap-2 sm:grid-cols-3">
               {[
@@ -358,7 +342,7 @@ export default function NoPuedoApagarLaCabeza() {
               </a>
             ))}
           </div>
-          <Link to="/testimonios" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">
+          <Link to="/testimonios/" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">
             Ver testimonios escritos
             <ArrowRight className="h-4 w-4" />
           </Link>
@@ -379,7 +363,7 @@ export default function NoPuedoApagarLaCabeza() {
                 Si algo de esto te pasa, no lo sigamos pensando solos.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-sumi/70">
-                Indicá tu modalidad y franja horaria preferida. Por WhatsApp
+                Si querés, podés indicar tu modalidad y franja horaria preferida. Por WhatsApp
                 confirmamos la disponibilidad y coordinamos una primera entrevista
                 para conversar sobre tu consulta.
               </p>
@@ -390,27 +374,6 @@ export default function NoPuedoApagarLaCabeza() {
           </div>
         </div>
       </section>
-
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/90 px-4 py-3 shadow-2xl backdrop-blur md:hidden">
-        <div className="mx-auto flex max-w-md gap-2">
-          <a
-            href="#agenda"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-sumi px-4 py-3 text-sm font-semibold text-white"
-          >
-            <Sparkles className="h-4 w-4" />
-            Ver primera entrevista
-          </a>
-          <a
-            href={whatsAppHref}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-4 py-3"
-            aria-label="Escribir por WhatsApp"
-          >
-            <MessageCircle className="h-5 w-5" />
-          </a>
-        </div>
-      </div>
     </>
   );
 }

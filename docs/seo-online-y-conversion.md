@@ -1,5 +1,7 @@
 # Atención online y primera entrevista — 14 de octubre de 2026
 
+> Registro histórico. Para la publicación y la medición actuales, consultá la [guía de la VPS](../deploy/README.md). Ahora las páginas usan barra final y el evento es `whatsapp_click`.
+
 La agenda solicita preferencias; no muestra ni reserva disponibilidad real. Los honorarios se muestran para Argentina y exterior sin inferir el país por IP. No hay promesas de respuesta inmediata ni cupos ficticios.
 
 La página online conserva su URL y recibe un formulario exclusivamente online. Olivos mantiene su página principal; el alias psicoanalista-olivos redirige a psicologo-olivos. Las URLs canónicas y el sitemap usan rutas sin barra final.

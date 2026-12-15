@@ -1,0 +1,71 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { SITE_URL, canonicalPath } from "../src/seo/site.js";
+import { phone, modalityForPath, whatsAppURL, whatsAppDraft } from "../src/utils/wa.js";
+import { checkContact, entryPoints } from "../scripts/check-contact.js";
+
+const read = file => readFileSync("dist" + file, "utf8");
+const page = path => read(path + "index.html");
+const sitemap = read("/sitemap.xml");
+const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
+
+test("Un único destino y un borrador sin preferencias preseleccionadas", () => {
+  assert.equal(phone, "5491161402223");
+  assert.equal(whatsAppDraft(), "Hola Nicolás, ¿qué horarios tenés para una primera entrevista?");
+  assert.equal(modalityForPath("/psicologo-olivos"), "presencial");
+  assert.equal(modalityForPath("/psicoanalisis-online/"), "online");
+  assert.equal(modalityForPath("/contacto/"), "unspecified");
+  const link = new URL(whatsAppURL({ modality: "presencial", period: "Mañana", timing: "Por ahora solo quería consultar." }));
+  assert.equal(link.origin + link.pathname, "https://wa.me/5491161402223");
+  assert.equal(link.searchParams.get("text"), "Hola Nicolás, ¿qué horarios tenés para una primera entrevista en Olivos?\nMe queda mejor la mañana (hora de Argentina).\nPor ahora solo quería consultar.");
+  assert.match(whatsAppDraft({ modality: "online" }), /entrevista online\?/);
+});
+
+test("La primera entrevista es accesible desde cada página de entrada sin JavaScript", () => {
+  for (const path of entryPoints.keys()) checkContact(path, page(path));
+  assert.match(page("/"), /id="agenda"/);
+  assert.doesNotMatch(page("/sobre-mi/"), /href="\/#agenda"/);
+  assert.doesNotMatch(page("/psicoanalisis-online/"), /<option value="presencial"/);
+  for (const path of ["/gracias/", "/aviso-internacional/"]) assert.match(page(path), /content="noindex/);
+  assert.match(read("/medicion.html"), /name="robots" content="noindex/);
+});
+
+test("Sitemap, contenido, metadatos, enlaces internos y datos estructurados", () => {
+  assert.ok(urls.length >= 24);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.equal(canonicalPath("/psicoanalista-olivos/"), "/psicologo-olivos/");
+  const titles = new Set();
+  for (const url of urls) {
+    const path = new URL(url).pathname;
+    assert.equal(SITE_URL + canonicalPath(path), url);
+    const html = page(path);
+    const head = html.split("</head>")[0];
+    assert.ok(html.includes('data-path="' + path + '"'), path);
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);
+    assert.doesNotMatch(head, /noindex|GTM-NZSBRN8Z/);
+    assert.deepEqual(Array.from(head.matchAll(/rel="canonical" href="([^"]+)"/g), m => m[1]), [url]);
+    for (const marker of ["<title ", 'name="description"', 'property="og:title"', 'property="og:description"', 'name="twitter:title"', 'name="twitter:description"']) {
+      assert.equal(head.split(marker).length, 2, path + " " + marker);
+    }
+    titles.add(head.match(/<title[^>]*>([^<]+)<\/title>/)[1]);
+    const schemas = Array.from(head.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
+    assert.ok(schemas.some(s => s["@type"] === "Person" && s.telephone === "+" + phone), path);
+    if (path !== "/") assert.ok(schemas.some(s => s["@type"] === "BreadcrumbList"), path);
+    for (const [tag, href] of html.matchAll(/<a [^>]*href="([^"]*)"[^>]*>/g)) {
+      const dest = new URL(href, url);
+      if (dest.origin === SITE_URL) {
+        assert.ok(urls.includes(dest.origin + dest.pathname) || existsSync("dist" + dest.pathname) && !dest.pathname.endsWith("/"), path + " → " + href);
+        if (dest.hash) assert.ok(page(dest.pathname).includes('id="' + dest.hash.slice(1) + '"'), href);
+      }
+      if (dest.hostname === "wa.me") {
+        assert.equal(dest.pathname, "/" + phone);
+        if (dest.searchParams.has("text")) assert.match(tag, /data-wa-location="\w+"/);
+      }
+    }
+    for (const [, file] of html.matchAll(/(?:src|href)="(\/(?:assets|media)\/[^"]+)"/g)) {
+      assert.ok(existsSync("dist" + file), file);
+    }
+  }
+  assert.equal(titles.size, urls.length);
+});

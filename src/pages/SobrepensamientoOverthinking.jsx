@@ -1,3 +1,5 @@
+import PageMeta from "../components/PageMeta.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { Link } from "react-router-dom";
@@ -39,12 +41,11 @@ const sections = [
 export default function SobrepensamientoOverthinking() {
   return (
     <>
+      <PageMeta
+        title="Sobrepensamiento y ansiedad | Psicólogo en Olivos"
+        description="Psicólogo en Olivos y online para sobrepensamiento, ansiedad, insomnio y autoexigencia. Psicoanálisis clínico con recursos de mindfulness cuando ayudan."
+      />
       <Helmet>
-        <title>Sobrepensamiento y ansiedad | Psicólogo en Olivos</title>
-        <meta
-          name="description"
-          content="Psicólogo en Olivos y online para sobrepensamiento, ansiedad, insomnio y autoexigencia. Psicoanálisis clínico con recursos de mindfulness cuando ayudan."
-        />
         <meta
           name="keywords"
           content="psicólogo Olivos, psicologo olivos, sobrepensamiento, overthinking, ansiedad, no puedo apagar la cabeza, psicoanalista Olivos, mindfulness clínico, insomnio"
@@ -72,10 +73,8 @@ export default function SobrepensamientoOverthinking() {
               cuándo te pasa y qué te cuesta dejar de revisar.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#consulta" className="rounded-full bg-sumi px-5 py-3 text-sm font-semibold text-white">
-                Consultar primera entrevista
-              </a>
-              <Link to="/no-puedo-apagar-la-cabeza" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold">
+              <WhatsAppLink placement="landing_hero" />
+              <Link to="/no-puedo-apagar-la-cabeza/" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold">
                 Reconocer lo que te pasa
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -146,11 +145,11 @@ export default function SobrepensamientoOverthinking() {
               Las sesiones son de 40 minutos.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <Link to="/psicologo-olivos" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium">
+              <Link to="/psicologo-olivos/" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium">
                 <MapPin className="h-4 w-4" />
                 Olivos
               </Link>
-              <Link to="/psicoanalisis-online" className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium">
+              <Link to="/psicoanalisis-online/" className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium">
                 Online
               </Link>
             </div>

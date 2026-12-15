@@ -1,9 +1,11 @@
+import PageMeta from "../components/PageMeta.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 import { testimonials, reviewProfiles } from "../content/testimonials.js";
 import { SITE_URL } from "../seo/site.js";
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, ExternalLink, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
 const fadeUp = { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } };
@@ -13,7 +15,7 @@ const MotionArticle = motion.article;
 
 export default function Testimonios() {
   const site = SITE_URL;
-  const url = `${site}/testimonios`;
+  const url = `${site}/testimonios/`;
 
   const reviewSchema = {
     "@context": "https://schema.org",
@@ -32,19 +34,11 @@ export default function Testimonios() {
 
   return (
     <>
+      <PageMeta
+        title="Testimonios de pacientes — Psicólogo en Olivos | Nicolás Quiroga"
+        description="Reseñas públicas de pacientes sobre Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico online. Opiniones publicadas en BuscoPsi y Doctoralia."
+      />
       <Helmet>
-        <title>Testimonios de pacientes — Psicólogo en Olivos | Nicolás Quiroga</title>
-        <meta
-          name="description"
-          content="Reseñas públicas de pacientes sobre Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico online. Opiniones publicadas en BuscoPsi y Doctoralia."
-        />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content="Testimonios de pacientes — Nicolás Quiroga" />
-        <meta
-          property="og:description"
-          content="Reseñas públicas sobre psicoanálisis en Olivos y online, tomadas de BuscoPsi y Doctoralia."
-        />
-        <meta property="og:url" content={url} />
         <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
       </Helmet>
 
@@ -119,17 +113,9 @@ export default function Testimonios() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
-              <a
-                href="https://wa.me/5491161402223?text=Hola%20Nicol%C3%A1s%2C%20le%C3%AD%20los%20testimonios%20y%20quer%C3%ADa%20consultar%20por%20una%20primera%20sesi%C3%B3n."
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-sumi transition hover:bg-gold2"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Escribir por WhatsApp
-              </a>
+              <WhatsAppLink placement="reviews_footer" className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-sumi transition hover:bg-gold2">Consultar por WhatsApp</WhatsAppLink>
               <Link
-                to="/contacto"
+                to="/contacto/"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white hover:text-sumi"
               >
                 Ver formas de contacto

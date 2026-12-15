@@ -1,42 +1,68 @@
 import React, { useState } from "react";
-import { Clock3, Lock, MessageCircle } from "lucide-react";
+import WhatsAppLink from "./WhatsAppLink.jsx";
+import { whatsAppDraft } from "../utils/wa.js";
 
 export default function AgendaForm({ onlineOnly = false }) {
-  const [mode, setMode] = useState("Online");
-  const [period, setPeriod] = useState("Mañana");
-  const [timing, setTiming] = useState("Próximos días");
-  const phone = import.meta.env.VITE_WHATSAPP || "5491161402223";
-  const message = [
-    "Hola Nicolás, quiero coordinar una primera entrevista.",
-    `Modalidad: ${mode}`,
-    `Franja preferida: ${period} (hora de Argentina).`,
-    `Me gustaría empezar: ${timing}.`,
-    "Vi los honorarios: $40.000 ARS por sesión para Argentina / USD 35 para exterior.",
-  ].join("\n");
+  const [mode, setMode] = useState("");
+  const [period, setPeriod] = useState("");
+  const [timing, setTiming] = useState("");
+  const modality = onlineOnly ? "online" : mode || "unspecified";
+  const options = { modality, period, timing };
 
   return (
     <div className="grid min-w-0 gap-4">
-      <div className="rounded-2xl border border-black/5 bg-white p-4">
-        <p className="flex items-center gap-2 text-sm font-semibold"><Lock className="h-4 w-4 text-moss" /> Un espacio confidencial</p>
-        <p className="mt-2 text-base leading-relaxed text-sumi/70">Contame qué te trae. En la primera entrevista también podés preguntarme cómo trabajo y conversar sobre cómo seguir.</p>
-        <p className="mt-3 flex items-center gap-2 text-sm text-sumi/70"><Clock3 className="h-4 w-4" /> 40 minutos · Online{!onlineOnly && " / Olivos"}</p>
-        <p className="mt-2 text-sm text-sumi/70">Honorarios por sesión: <strong>$40.000 ARS</strong> para Argentina / <strong>USD 35</strong> para exterior.</p>
-      </div>
-      <a href={`https://wa.me/${phone}?text=${encodeURIComponent(onlineOnly ? "Hola Nicolás, quisiera consultar por una primera entrevista online." : "Hola Nicolás, quisiera consultar por una primera entrevista.")}`} target="_blank" rel="noreferrer" data-wa-location="contact_direct" data-wa-modality={onlineOnly ? "online" : "unspecified"} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sumi px-4 py-3 text-base font-semibold text-white hover:bg-sumi/90"><MessageCircle className="h-4 w-4" /> Consultar primera entrevista</a>
-      <details className="rounded-2xl border border-black/10 p-4">
-      <summary className="cursor-pointer text-sm font-semibold">Si preferís, indicá modalidad y horarios</summary>
-      <div className="mt-4">
-        <h3 className="text-lg font-semibold">Podés dar el primer paso hoy</h3>
-        <p className="mt-2 text-base leading-relaxed text-sumi/70">{onlineOnly ? "Elegí la franja que te resulte cómoda." : "Elegí la modalidad y la franja que te resulte cómoda."} Por WhatsApp vemos qué horarios hay y coordinamos la primera entrevista.</p>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {!onlineOnly && <label className="grid gap-1 text-sm">Modalidad<select value={mode} onChange={event => setMode(event.target.value)} className="rounded-xl border border-black/10 bg-white px-3 py-3"><option>Online</option><option>Presencial en Olivos</option></select></label>}
-        <label className="grid gap-1 text-sm">Franja preferida (hora de Argentina)<select value={period} onChange={event => setPeriod(event.target.value)} className="rounded-xl border border-black/10 bg-white px-3 py-3"><option>Mañana</option><option>Tarde</option><option>Noche</option><option>A convenir</option></select></label>
-        <label className="grid gap-1 text-sm">¿Cuándo te gustaría empezar?<select value={timing} onChange={event => setTiming(event.target.value)} className="rounded-xl border border-black/10 bg-white px-3 py-3"><option>Próximos días</option><option>La semana que viene</option><option>Quiero consultar primero</option></select></label>
-      </div>
-      <a href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" data-wa-location="availability_form" data-wa-modality={mode === "Online" ? "online" : "presencial"} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gold px-4 py-3 text-sm font-semibold text-sumi transition hover:bg-gold2 hover:shadow-md"><MessageCircle className="h-4 w-4" /> Consultar primera entrevista</a>
+      <p className="text-sm leading-relaxed text-sumi/80">
+        <strong>40 minutos por sesión</strong> · {onlineOnly ? "Online" : "Olivos u online"}<br />
+        $40.000 ARS en Argentina · USD 35 desde el exterior
+      </p>
+      <WhatsAppLink placement="contact_direct" modality={onlineOnly ? "online" : "unspecified"} />
+      <p className="text-sm leading-relaxed text-sumi/75">
+        Se abre un mensaje que podés editar. Tocá <strong>Enviar</strong> en WhatsApp para que me llegue.
+        El turno se confirma cuando acordamos un horario.
+      </p>
+      <details className="js-only min-w-0 border-t border-black/15 pt-4">
+        <summary className="cursor-pointer text-sm font-semibold">
+          {onlineOnly ? "Agregar horarios al mensaje" : "Agregar modalidad u horarios al mensaje"} (opcional)
+        </summary>
+        <div className="mt-4 grid min-w-0 gap-4 text-sm">
+          {!onlineOnly && (
+            <label className="grid min-w-0 gap-1.5">
+              Modalidad
+              <select value={mode} onChange={event => setMode(event.target.value)}>
+                <option value="">A definir</option>
+                <option value="presencial">Presencial en Olivos</option>
+                <option value="online">Online</option>
+              </select>
+            </label>
+          )}
+          <label className="grid min-w-0 gap-1.5">
+            Franja preferida (hora de Argentina)
+            <select value={period} onChange={event => setPeriod(event.target.value)}>
+              <option value="">A convenir</option>
+              <option>Mañana</option>
+              <option>Tarde</option>
+              <option>Noche</option>
+            </select>
+          </label>
+          <label className="grid min-w-0 gap-1.5">
+            ¿Cuándo te gustaría empezar?
+            <select value={timing} onChange={event => setTiming(event.target.value)}>
+              <option value="">A definir</option>
+              <option value="Me gustaría empezar en los próximos días.">Próximos días</option>
+              <option value="Me gustaría empezar la semana que viene.">La semana que viene</option>
+              <option value="Por ahora solo quería consultar.">Quiero consultar primero</option>
+            </select>
+          </label>
+          <div className="rounded-xl bg-washi/70 p-4 leading-relaxed">
+            <p className="mb-1 font-semibold">Tu mensaje</p>
+            <p className="whitespace-pre-line" aria-live="polite">{whatsAppDraft(options)}</p>
+          </div>
+          <WhatsAppLink placement="availability_form" {...options}>Abrir en WhatsApp</WhatsAppLink>
+        </div>
       </details>
-      <p className="text-xs leading-relaxed text-sumi/55">Enviar la consulta no reserva un turno. Este espacio no funciona como guardia ni dispositivo de urgencias. En caso de riesgo inmediato, acudí a una guardia o contactá emergencias.</p>
+      <p className="text-xs leading-relaxed text-sumi/70">
+        Este espacio no funciona como guardia. En caso de riesgo inmediato, acudí a una guardia o contactá emergencias.
+      </p>
     </div>
   );
 }

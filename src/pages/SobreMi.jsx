@@ -1,3 +1,5 @@
+import PageMeta from "../components/PageMeta.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 import { SITE_URL } from "../seo/site.js";
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
@@ -64,32 +66,31 @@ export default function SobreMi() {
   const profileSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "@id": `${site}/sobre-mi#profile-page`,
-    url: `${site}/sobre-mi`,
+    "@id": `${site}/sobre-mi/#profile-page`,
+    url: `${site}/sobre-mi/`,
     name: "Sobre Nicolás Quiroga — Psicólogo y psicoanalista clínico",
     description:
       "Perfil, formación y relatos personales de Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico especializado en sobrepensamiento.",
     inLanguage: "es-AR",
     mainEntity: {
       "@type": "Person",
-      "@id": `${site}/sobre-mi#nicolas-quiroga`,
+      "@id": `${site}/sobre-mi/#nicolas-quiroga`,
       name: "Nicolás Quiroga",
       alternateName: "Rodrigo Nicolás Quiroga Martínez",
       jobTitle: "Psicólogo y psicoanalista clínico",
       identifier: "M.N. 59.272",
-      url: `${site}/sobre-mi`,
+      url: `${site}/sobre-mi/`,
       image: `${site}/media/nicolas-quiroga-estudio-clinico.webp`,
     },
   };
 
   return (
     <>
+      <PageMeta
+        title="Sobre mí — Nicolás Quiroga, psicólogo en Olivos"
+        description="Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico. Formación UBA, psicoanálisis lacaniano, mindfulness, meditación y budismo japonés."
+      />
       <Helmet>
-        <title>Sobre mí — Nicolás Quiroga, psicólogo en Olivos</title>
-        <meta
-          name="description"
-          content="Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico. Formación UBA, psicoanálisis lacaniano, mindfulness, meditación y budismo japonés."
-        />
         <script type="application/ld+json">{JSON.stringify(profileSchema)}</script>
       </Helmet>
 
@@ -121,10 +122,9 @@ export default function SobreMi() {
               Consultorio en Vicente López y atención online
             </p>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-sumi/75">
-              Trabajo con personas tomadas por el sobrepensamiento, la ansiedad, la
-              autoexigencia y la repetición. Mi eje es el psicoanálisis clínico; en
-              algunos procesos incorporo recursos de mindfulness y meditación cuando
-              ayudan a ubicar cuerpo y respiración.
+              Conocí el sobrepensamiento antes de estudiarlo. Me interesó especialmente
+              una pregunta que hoy vuelve en el consultorio. ¿Por qué podemos entender
+              tan bien lo que nos pasa y, aun así, volver a hacer lo mismo?
             </p>
           </div>
         </div>
@@ -135,25 +135,23 @@ export default function SobreMi() {
           <div>
             <p className="text-xs uppercase tracking-[0.24em] text-sumi/55">Clínica</p>
             <h2 className="h-serif mt-2 text-3xl font-semibold md:text-5xl">
-              El síntoma no es solo algo a eliminar.
+              Qué escucho cuando alguien me consulta
             </h2>
           </div>
           <div className="space-y-4 text-base leading-relaxed text-sumi/78">
             <p>
-              La mayoría llega porque quiere sentirse mejor. Y tiene razón: cuando la
-              cabeza no corta o la angustia aprieta, nadie quiere una teoría elegante.
-              Quiere alivio.
+              Si me contás que te cuesta tomar decisiones, me interesa conocer la última
+              que te costó. Quizás sabías qué querías hacer y te frenaba pensar en cómo
+              se lo ibas a decir a alguien.
             </p>
             <p>
-              El psicoanálisis toma en serio ese alivio, pero no lo confunde con tapar
-              rápido lo que aparece. A veces el síntoma es también la puerta de entrada
-              para leer una repetición, una exigencia o una manera de responderle al
-              Otro que empezó a volverse demasiado costosa.
+              Trabajo desde el psicoanálisis. Escucho, pregunto y a veces te señalo
+              una palabra o una situación que vuelve en momentos distintos de tu
+              historia. Podemos detenernos ahí y ver qué sentido tiene para vos.
             </p>
             <p>
-              No trabajo desde protocolos universales ni frases motivacionales. Trabajo
-              desde una escucha caso por caso: qué se dice, qué vuelve, qué lugar ocupa
-              el cuerpo, cómo aparece la ansiedad y qué se juega en cada decisión.
+              En una primera entrevista también hay lugar para tus preguntas.
+              Si algo de mi forma de trabajar te genera dudas, podemos hablarlo.
             </p>
           </div>
         </div>
@@ -233,10 +231,10 @@ export default function SobreMi() {
               Mindfulness, meditación y budismo
             </p>
             <h2 className="h-serif mt-2 text-3xl font-semibold md:text-5xl">
-              No llegué a la meditación para vender calma.
+              Cómo llegó la meditación a mi trabajo
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-sumi/70 md:text-base">
-              Llegué por otro camino: por el cuerpo, por la respiración, por la
+              Llegué por el cuerpo, por la respiración y por la
               pregunta de qué pasa cuando alguien ya entendió demasiado y aun así no
               puede descansar. Mindfulness y meditación entran en mi clínica desde
               ahí, como recursos posibles, nunca como mandato de serenidad.
@@ -387,19 +385,14 @@ export default function SobreMi() {
 
       <section className="mx-auto max-w-6xl px-5 pb-12 md:pb-16">
         <div className="rounded-3xl border border-gold/30 bg-gold/5 p-6 text-center">
-          <p className="text-sumi/80 font-medium">Si algo de esto resuena, podemos trabajarlo.</p>
+          <p className="text-sumi/80 font-medium">¿Te gustaría que conversemos?</p>
           <p className="mt-1 text-sm text-sumi/60">
-            Primera entrevista para ubicar qué está pasando y si este encuadre tiene sentido.
+            Para empezar, podés preguntarme qué horarios hay. Lo que te pasa podemos hablarlo en la entrevista.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
-            <a
-              href="/#agenda"
-              className="inline-flex items-center gap-2 rounded-full bg-sumi px-5 py-2.5 text-sm font-medium text-white shadow hover:bg-sumi/90"
-            >
-              Consultar primera entrevista
-            </a>
+            <WhatsAppLink placement="about_footer" />
             <Link
-              to="/sobrepensamiento-overthinking"
+              to="/sobrepensamiento-overthinking/"
               className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium"
             >
               Sobrepensamiento

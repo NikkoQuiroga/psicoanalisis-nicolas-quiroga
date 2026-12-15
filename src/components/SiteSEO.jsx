@@ -1,4 +1,5 @@
-import { SITE_URL } from "../seo/site.js";
+import { phone } from "../utils/wa.js";
+import { SITE_URL, canonicalPath } from "../seo/site.js";
 // src/components/SiteSEO.jsx
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
@@ -7,13 +8,11 @@ import { useLocation } from "react-router-dom";
 export default function SiteSEO() {
   const location = useLocation();
   const site = SITE_URL;
-  const canonicalPath = location.pathname.replace(/\/+$/, "") || "/";
-  const pageUrl = `${site}${canonicalPath === "/psicoanalista-olivos" ? "/psicologo-olivos" : canonicalPath}`;
+  const pageUrl = site + canonicalPath(location.pathname);
   const defaultImage = `${site}/media/nicolas-quiroga-estudio-clinico.webp`;
-  const phone = import.meta.env.VITE_WHATSAPP || "5491161402223";
   const linkedInUrl = "https://www.linkedin.com/in/lic-nicolas-quiroga";
   const academicWorkUrl = "https://www.aacademica.org/jornadas.psicopatologia.30.aniversario/101";
-  const contactUrl = `${site}/contacto`;
+  const contactUrl = `${site}/contacto/`;
   const professionalProfiles = [
     "https://www.psychologytoday.com/profile/1783533",
     "https://psicologosbuenosaires.com/nicolas-quiroga-psicoanalista-clinico-para-sobrepensamiento-y-ansiedad-2144",
@@ -26,7 +25,7 @@ export default function SiteSEO() {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${site}/sobre-mi#nicolas-quiroga`,
+    "@id": `${site}/sobre-mi/#nicolas-quiroga`,
     name: "Nicolás Quiroga",
     alternateName: "Rodrigo Nicolás Quiroga Martínez",
     jobTitle: "Psicoanalista clínico",
@@ -65,20 +64,20 @@ export default function SiteSEO() {
       addressRegion: "Buenos Aires",
       addressCountry: "AR",
     },
-    url: `${site}/sobre-mi`,
+    url: `${site}/sobre-mi/`,
     telephone: `+${phone}`,
     sameAs: professionalProfiles,
     subjectOf: [
-      { "@type": "WebPage", name: "Sobre mí", url: `${site}/sobre-mi` },
+      { "@type": "WebPage", name: "Sobre mí", url: `${site}/sobre-mi/` },
       {
         "@type": "Article",
         name: "Conocí el sobrepensamiento antes de estudiarlo",
-        url: `${site}/sobrepensamiento-experiencia-personal`,
+        url: `${site}/sobrepensamiento-experiencia-personal/`,
       },
       {
         "@type": "Article",
         name: "En Minobu entendí que no todo se resuelve pensando más",
-        url: `${site}/viaje-monte-minobu-budismo-japon`,
+        url: `${site}/viaje-monte-minobu-budismo-japon/`,
       },
     ],
     knowsAbout: [
@@ -147,7 +146,7 @@ export default function SiteSEO() {
     ],
     priceRange: "$$$",
     email: "lic.nicolasquiroga@outlook.com",
-    founder: { "@id": `${site}/sobre-mi#nicolas-quiroga` },
+    founder: { "@id": `${site}/sobre-mi/#nicolas-quiroga` },
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -172,25 +171,25 @@ export default function SiteSEO() {
     availableService: [
       {
         "@type": "MedicalTherapy",
-        "@id": `${site}/psicologo-olivos#service`,
+        "@id": `${site}/psicologo-olivos/#service`,
         name: "Psicólogo en Olivos y psicoanálisis clínico presencial",
         description:
           "Atención presencial en Olivos, Vicente López, para adultos con sobrepensamiento, ansiedad, insomnio, autoexigencia y repetición.",
         areaServed: { "@type": "City", name: "Olivos" },
-        url: `${site}/psicologo-olivos`,
+        url: `${site}/psicologo-olivos/`,
       },
       {
         "@type": "MedicalTherapy",
-        "@id": `${site}/psicoanalisis-online#service`,
+        "@id": `${site}/psicoanalisis-online/#service`,
         name: "Psicoanálisis clínico online",
         description:
           "Sesiones online para Argentina y exterior, con encuadre psicoanalítico y recursos de mindfulness o meditación cuando tienen sentido clínico.",
         areaServed: { "@type": "Country", name: "Argentina" },
-        url: `${site}/psicoanalisis-online`,
+        url: `${site}/psicoanalisis-online/`,
       },
       {
         "@type": "MedicalTherapy",
-        "@id": `${site}/no-puedo-apagar-la-cabeza#service`,
+        "@id": `${site}/no-puedo-apagar-la-cabeza/#service`,
         name: "Consulta por sobrepensamiento y ansiedad",
         description:
           "Primera entrevista para ubicar sobrepensamiento, ansiedad, insomnio, autoexigencia o dificultad para apagar la cabeza.",
@@ -198,7 +197,7 @@ export default function SiteSEO() {
           { "@type": "City", name: "Olivos" },
           { "@type": "Country", name: "Argentina" },
         ],
-        url: `${site}/no-puedo-apagar-la-cabeza`,
+        url: `${site}/no-puedo-apagar-la-cabeza/`,
       },
     ],
     potentialAction: {
@@ -226,12 +225,11 @@ export default function SiteSEO() {
     url: `${site}/llms.txt`,
     inLanguage: "es-AR",
     about: { "@id": `${site}/#practice` },
-    mainEntity: { "@id": `${site}/sobre-mi#nicolas-quiroga` },
+    mainEntity: { "@id": `${site}/sobre-mi/#nicolas-quiroga` },
   };
 
   return (
     <Helmet>
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="theme-color" content="#F1E9DC" />
       <meta name="author" content="Nicolás Quiroga" />
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -244,8 +242,6 @@ export default function SiteSEO() {
       <meta property="og:locale" content="es_AR" />
       <meta property="og:url" content={pageUrl} />
       <meta property="og:image" content={defaultImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Nicolás Quiroga, psicoanalista clínico en su estudio" />
 
       <meta name="twitter:card" content="summary_large_image" />

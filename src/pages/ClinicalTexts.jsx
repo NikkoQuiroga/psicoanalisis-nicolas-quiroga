@@ -1,24 +1,17 @@
-import { SITE_URL } from "../seo/site.js";
+import PageMeta from "../components/PageMeta.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 import React from "react";
-import { Helmet } from "@dr.pogodin/react-helmet";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, MessageCircle } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { clinicalTextList } from "../content/clinicalTexts.js";
 
 export default function ClinicalTexts() {
-  const site = SITE_URL;
-  const url = `${site}/blog`;
-
   return (
     <>
-      <Helmet>
-        <title>Textos clínicos | Psicólogo en Olivos — Nicolás Quiroga</title>
-        <meta
-          name="description"
-          content="Textos clínicos de Nicolás Quiroga sobre sobrepensamiento, ansiedad, insomnio, angustia existencial y psicoanálisis online."
-        />
-        <link rel="canonical" href={url} />
-      </Helmet>
+      <PageMeta
+        title="Textos clínicos | Psicólogo en Olivos — Nicolás Quiroga"
+        description="Textos clínicos de Nicolás Quiroga sobre sobrepensamiento, ansiedad, insomnio, angustia existencial y psicoanálisis online."
+      />
 
       <section className="relative overflow-hidden border-b border-black/10 bg-[#F1E9DC]">
         <img
@@ -80,15 +73,7 @@ export default function ClinicalTexts() {
             Podemos empezar por una frase, una escena, una duda o ese cansancio de pensar
             demasiado y no poder cortar.
           </p>
-          <a
-            href="https://wa.me/5491161402223?text=Hola%20Nicol%C3%A1s%2C%20le%C3%AD%20un%20texto%20en%20tu%20sitio%20y%20quer%C3%ADa%20consultar."
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-sumi"
-          >
-            <MessageCircle className="h-4 w-4" />
-            Escribirme por WhatsApp
-          </a>
+          <WhatsAppLink placement="blog_footer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-sumi">Consultar por WhatsApp</WhatsAppLink>
         </div>
       </section>
     </>

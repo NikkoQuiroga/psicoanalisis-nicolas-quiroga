@@ -10,7 +10,7 @@ export const clinicalTextOrder = [
 export const clinicalTexts = {
   "diferencia-psicologo-psicoanalista-coach": {
     "slug": "diferencia-psicologo-psicoanalista-coach",
-    "path": "/blog/diferencia-psicologo-psicoanalista-coach",
+    "path": "/blog/diferencia-psicologo-psicoanalista-coach/",
     "title": "Diferencia entre psicólogo, psicoanalista y coach | Nicolás Quiroga",
     "shortTitle": "Psicólogo, psicoanalista o coach",
     "description": "Una lectura clara sobre la diferencia entre psicólogo, psicoanalista y coach, y cuándo consultar por sobrepensamiento, ansiedad o repetición.",
@@ -51,7 +51,7 @@ export const clinicalTexts = {
   },
   "psicoanalisis-online-funciona": {
     "slug": "psicoanalisis-online-funciona",
-    "path": "/blog/psicoanalisis-online-funciona",
+    "path": "/blog/psicoanalisis-online-funciona/",
     "title": "¿El psicoanálisis online funciona? | Nicolás Quiroga",
     "shortTitle": "Psicoanálisis online",
     "description": "Cómo pensar el psicoanálisis online, cuándo puede funcionar y qué lugar tienen el encuadre, la palabra y la continuidad.",
@@ -98,7 +98,7 @@ export const clinicalTexts = {
   },
   "angustia-existencial-sentido-de-la-vida": {
     "slug": "angustia-existencial-sentido-de-la-vida",
-    "path": "/blog/angustia-existencial-sentido-de-la-vida",
+    "path": "/blog/angustia-existencial-sentido-de-la-vida/",
     "title": "Angustia existencial y sentido de la vida | Nicolás Quiroga",
     "shortTitle": "Angustia existencial",
     "description": "Una lectura clínica sobre la angustia existencial, el sentido de la vida y ese malestar que aparece incluso cuando todo parece estar bien.",
@@ -138,7 +138,7 @@ export const clinicalTexts = {
   },
   "psicoanalisis-es-pseudociencia-lacan": {
     "slug": "psicoanalisis-es-pseudociencia-lacan",
-    "path": "/blog/psicoanalisis-es-pseudociencia-lacan",
+    "path": "/blog/psicoanalisis-es-pseudociencia-lacan/",
     "title": "¿El psicoanálisis es una pseudociencia? | Nicolás Quiroga",
     "shortTitle": "Psicoanálisis y pseudociencia",
     "description": "Mi posición sobre el psicoanálisis, la discusión sobre sus fundamentos y las preguntas que podés hacer antes de consultar.",
@@ -178,7 +178,7 @@ export const clinicalTexts = {
   },
   "insomnio-las-3-de-la-manana": {
     "slug": "insomnio-las-3-de-la-manana",
-    "path": "/blog/insomnio-las-3-de-la-manana",
+    "path": "/blog/insomnio-las-3-de-la-manana/",
     "title": "Insomnio: cuando la cabeza prende a las 3 de la mañana",
     "shortTitle": "Insomnio y sobrepensamiento",
     "description": "Una lectura sobre insomnio, ansiedad nocturna y sobrepensamiento desde una orientación psicoanalítica.",
@@ -218,7 +218,7 @@ export const clinicalTexts = {
   },
   "por-que-nos-autosaboteamos-romper-ciclo-autosabotaje": {
     "slug": "por-que-nos-autosaboteamos-romper-ciclo-autosabotaje",
-    "path": "/blog/por-que-nos-autosaboteamos-romper-ciclo-autosabotaje",
+    "path": "/blog/por-que-nos-autosaboteamos-romper-ciclo-autosabotaje/",
     "title": "Por qué nos autosaboteamos | Nicolás Quiroga",
     "shortTitle": "Autosabotaje",
     "description": "Una lectura psicoanalítica del autosabotaje: por qué alguien repite algo que dice querer dejar atrás.",

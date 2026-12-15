@@ -1,22 +1,22 @@
+import PageMeta from "../../components/PageMeta.jsx";
+import { phone as WHATS } from "../../utils/wa.js";
 // src/pages/legal/Privacidad.jsx
 import React from "react";
-import { Helmet } from "@dr.pogodin/react-helmet";
 
 const EMAIL = import.meta.env.VITE_CONTACT_EMAIL || "lic.nicolasquiroga@outlook.com";
-const WHATS = import.meta.env.VITE_WHATSAPP || "5491161402223";
 
 export default function Privacidad() {
   return (
     <>
-      <Helmet>
-        <title>Política de privacidad — Nicolás Quiroga</title>
-        <meta name="description" content="Cómo trato tus datos personales en este sitio y durante el contacto inicial." />
-      </Helmet>
+      <PageMeta
+        title="Política de privacidad — Nicolás Quiroga"
+        description="Cómo trato tus datos personales en este sitio y durante el contacto inicial."
+      />
 
       <section className="mx-auto w-full max-w-3xl px-5 py-10">
         <h1 className="h-serif text-3xl font-semibold">Política de privacidad</h1>
         <p className="mt-2 text-sm text-sumi/70">
-          Última actualización: {new Date().toLocaleDateString("es-AR")}. Responsable del tratamiento:
+          Última actualización: 14 de diciembre de 2026. Responsable del tratamiento:
           <strong> Nicolás Quiroga (Psicólogo, M.N. 59.272)</strong>.
         </p>
 
@@ -24,9 +24,9 @@ export default function Privacidad() {
           <section>
             <h2 className="font-medium text-sumi">1) Qué datos recolecto</h2>
             <ul className="list-disc pl-5 space-y-1">
-              <li>Datos de contacto provistos por vos en el formulario (nombre, email o WhatsApp).</li>
-              <li>Tu motivo de consulta y mensaje libre (si lo escribís).</li>
-              <li>Datos técnicos mínimos de uso del sitio (cookies esenciales) y medición anónima con GA4/Meta Pixel.</li>
+              <li>Los datos que elegís compartir al enviar un mensaje por correo o WhatsApp.</li>
+              <li>El selector de horarios prepara un borrador en tu navegador. El sitio no guarda tus preferencias. Al abrir WhatsApp se comparte el borrador con ese servicio. Solo lo recibo si tocás Enviar.</li>
+              <li>Datos de navegación y cookies de medición de Google Analytics y Meta Pixel. Cuento las visitas y los clics de contacto sin incluir el texto del borrador en esos eventos.</li>
             </ul>
           </section>
 
@@ -34,14 +34,14 @@ export default function Privacidad() {
             <h2 className="font-medium text-sumi">2) Para qué los uso</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>Responder tu consulta y coordinar una primera sesión.</li>
-              <li>Mejorar el sitio (estadísticas agregadas y anónimas).</li>
+              <li>Mejorar el sitio (estadísticas agregadas).</li>
             </ul>
           </section>
 
           <section>
             <h2 className="font-medium text-sumi">3) Base legal y consentimiento</h2>
             <p>
-              El tratamiento se basa en tu <strong>consentimiento</strong> al enviar el formulario o escribirme por WhatsApp.
+              El tratamiento se basa en tu <strong>consentimiento</strong> al escribirme por correo o WhatsApp.
               Podés revocarlo en cualquier momento solicitando la eliminación de tus datos.
             </p>
           </section>
@@ -58,7 +58,7 @@ export default function Privacidad() {
             <h2 className="font-medium text-sumi">5) Destinatarios y terceros</h2>
             <p>
               Los mensajes que envíes por <strong>WhatsApp</strong> se cursan por los servicios de Meta Platforms; el
-              tratamiento puede realizarse fuera de Argentina. Las mediciones anónimas del sitio las realiza Google (GA4) y
+              tratamiento puede realizarse fuera de Argentina. Las mediciones de uso del sitio las realiza Google (GA4) y
               Meta (Pixel). No vendo ni cedo tus datos.
             </p>
           </section>
@@ -77,7 +77,7 @@ export default function Privacidad() {
           <section>
             <h2 className="font-medium text-sumi">7) Cookies</h2>
             <p>
-              Uso cookies esenciales para el funcionamiento del sitio y cookies de medición anónima para entender su uso. Podés
+              Uso cookies esenciales para el funcionamiento del sitio y cookies de medición para entender su uso. Podés
               bloquearlas desde tu navegador si preferís.
             </p>
           </section>

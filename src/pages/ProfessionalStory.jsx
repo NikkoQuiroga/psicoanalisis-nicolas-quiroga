@@ -1,3 +1,4 @@
+import PageMeta from "../components/PageMeta.jsx";
 import { SITE_URL } from "../seo/site.js";
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
@@ -32,7 +33,7 @@ export default function ProfessionalStory({ slug }) {
   const site = SITE_URL;
   const pageUrl = `${site}${story.path}`;
   const imageUrl = `${site}${story.image}`;
-  const authorId = `${site}/sobre-mi#nicolas-quiroga`;
+  const authorId = `${site}/sobre-mi/#nicolas-quiroga`;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -52,7 +53,7 @@ export default function ProfessionalStory({ slug }) {
       "@type": "Person",
       "@id": authorId,
       name: "Nicolás Quiroga",
-      url: `${site}/sobre-mi`,
+      url: `${site}/sobre-mi/`,
     },
     publisher: {
       "@type": "Person",
@@ -70,21 +71,17 @@ export default function ProfessionalStory({ slug }) {
 
   return (
     <>
+      <PageMeta
+        title={story.title}
+        description={story.description}
+      />
       <Helmet>
-        <title>{story.title}</title>
-        <meta name="description" content={story.description} />
-        <link rel="canonical" href={pageUrl} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={story.title} />
-        <meta property="og:description" content={story.description} />
-        <meta property="og:url" content={pageUrl} />
         <meta property="og:image" content={imageUrl} />
         <meta property="og:image:alt" content={story.imageAlt} />
         <meta property="article:published_time" content={story.datePublished} />
         <meta property="article:modified_time" content={story.dateModified} />
         <meta property="article:author" content="Nicolás Quiroga" />
-        <meta name="twitter:title" content={story.title} />
-        <meta name="twitter:description" content={story.description} />
         <meta name="twitter:image" content={imageUrl} />
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       </Helmet>
@@ -101,7 +98,7 @@ export default function ProfessionalStory({ slug }) {
             <nav aria-label="Migas de pan" className="mb-7 flex flex-wrap items-center gap-2 text-xs text-sumi/55">
               <Link to="/" className="hover:text-sumi">Inicio</Link>
               <span aria-hidden="true">/</span>
-              <Link to="/sobre-mi" className="hover:text-sumi">Sobre mí</Link>
+              <Link to="/sobre-mi/" className="hover:text-sumi">Sobre mí</Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{story.label}</span>
             </nav>
@@ -181,6 +178,13 @@ export default function ProfessionalStory({ slug }) {
               </section>
             )}
 
+            {slug === "juan-jose-tapia-fortunato-maestro-psiquiatria" && (
+              <p className="mt-10 border-t border-black/15 pt-6 text-base leading-relaxed">
+                Si querés conocer cómo trabajo hoy, te cuento cómo es una primera entrevista
+                {" "}<Link to="/psicologo-olivos/" className="underline underline-offset-4">en Olivos</Link> o
+                {" "}<Link to="/psicoanalisis-online/" className="underline underline-offset-4">por videollamada</Link>.
+              </p>
+            )}
             <aside className="mt-10 rounded-2xl border border-black/10 bg-white/60 p-5 text-sm leading-relaxed text-sumi/65">
               <p className="font-semibold text-sumi">Nota sobre este relato</p>
               <p className="mt-2">{story.note}</p>
@@ -194,7 +198,7 @@ export default function ProfessionalStory({ slug }) {
               <p className="mt-2 text-sm leading-relaxed text-sumi/65">
                 Nicolás Quiroga es psicólogo, psicoanalista clínico y M.N. 59.272. Atiende en Olivos y online.
               </p>
-              <Link to="/sobre-mi" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">
+              <Link to="/sobre-mi/" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">
                 Ver perfil y formación
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -237,7 +241,7 @@ export default function ProfessionalStory({ slug }) {
             </Link>
           </div>
           <div className="mx-auto max-w-6xl px-5 pb-8">
-            <Link to="/sobre-mi" className="inline-flex items-center gap-2 text-sm text-sumi/65 hover:text-sumi">
+            <Link to="/sobre-mi/" className="inline-flex items-center gap-2 text-sm text-sumi/65 hover:text-sumi">
               <ArrowLeft className="h-4 w-4" />
               Volver a mi recorrido
             </Link>

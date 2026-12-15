@@ -1,8 +1,10 @@
+import PageMeta from "../components/PageMeta.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 import { SITE_URL } from "../seo/site.js";
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { clinicalTexts } from "../content/clinicalTexts.js";
 
 export default function ClinicalTextArticle() {
@@ -10,7 +12,7 @@ export default function ClinicalTextArticle() {
   const text = clinicalTexts[slug];
   const site = SITE_URL;
 
-  if (!text) return <Navigate to="/blog" replace />;
+  if (!text) return <Navigate to="/blog/" replace />;
 
   const url = `${site}${text.path}`;
   const articleSchema = {
@@ -26,13 +28,13 @@ export default function ClinicalTextArticle() {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     author: {
       "@type": "Person",
-      "@id": `${site}/sobre-mi#nicolas-quiroga`,
+      "@id": `${site}/sobre-mi/#nicolas-quiroga`,
       name: "Nicolás Quiroga",
-      url: `${site}/sobre-mi`,
+      url: `${site}/sobre-mi/`,
     },
     publisher: {
       "@type": "Person",
-      "@id": `${site}/sobre-mi#nicolas-quiroga`,
+      "@id": `${site}/sobre-mi/#nicolas-quiroga`,
       name: "Nicolás Quiroga",
     },
     about: text.keywords.map((keyword) => ({ "@type": "Thing", name: keyword })),
@@ -40,15 +42,13 @@ export default function ClinicalTextArticle() {
 
   return (
     <>
+      <PageMeta
+        title={text.title}
+        description={text.description}
+      />
       <Helmet>
-        <title>{text.title}</title>
-        <meta name="description" content={text.description} />
         <meta name="keywords" content={text.keywords.join(", ")} />
-        <link rel="canonical" href={url} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={text.title} />
-        <meta property="og:description" content={text.description} />
-        <meta property="og:url" content={url} />
         <meta property="article:published_time" content={text.datePublished} />
         <meta property="article:modified_time" content={text.dateModified} />
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
@@ -63,7 +63,7 @@ export default function ClinicalTextArticle() {
             className="absolute inset-0 h-full w-full object-cover opacity-[0.065] mix-blend-multiply"
           />
           <div className="relative mx-auto max-w-[48rem] px-5 py-10 md:py-16">
-            <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-sumi/65 hover:text-sumi">
+            <Link to="/blog/" className="inline-flex items-center gap-2 text-sm font-semibold text-sumi/65 hover:text-sumi">
               <ArrowLeft className="h-4 w-4" />
               Textos clínicos
             </Link>
@@ -73,7 +73,7 @@ export default function ClinicalTextArticle() {
             <h1 className="h-serif mt-3 text-4xl font-semibold leading-tight md:text-6xl">
               {text.shortTitle}
             </h1>
-            <p className="mt-3 text-sm text-sumi/65">Por <Link to="/sobre-mi" className="underline underline-offset-4">Nicolás Quiroga</Link> · Psicólogo, M.N. 59.272</p>
+            <p className="mt-3 text-sm text-sumi/65">Por <Link to="/sobre-mi/" className="underline underline-offset-4">Nicolás Quiroga</Link> · Psicólogo, M.N. 59.272</p>
             <p className="mt-5 text-base leading-relaxed text-sumi/75 md:text-lg">
               {text.lead}
             </p>
@@ -104,16 +104,8 @@ export default function ClinicalTextArticle() {
               para ubicar qué está pasando y si este encuadre tiene sentido para vos.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a
-                href="https://wa.me/5491161402223?text=Hola%20Nicol%C3%A1s%2C%20le%C3%AD%20un%20texto%20en%20tu%20sitio%20y%20quer%C3%ADa%20consultar."
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-sumi px-5 py-3 text-sm font-semibold text-white"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp
-              </a>
-              <Link to="/psicoanalisis-online" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold">
+              <WhatsAppLink placement="article_footer" className="inline-flex items-center gap-2 rounded-full bg-sumi px-5 py-3 text-sm font-semibold text-white">Consultar por WhatsApp</WhatsAppLink>
+              <Link to="/psicoanalisis-online/" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold">
                 Consultar por psicoanálisis online
                 <ArrowRight className="h-4 w-4" />
               </Link>

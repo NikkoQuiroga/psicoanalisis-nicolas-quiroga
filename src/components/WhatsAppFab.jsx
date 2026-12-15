@@ -1,66 +1,57 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { MessageCircle } from "lucide-react";
+import WhatsAppLink from "./WhatsAppLink.jsx";
 
-export default function WhatsAppFab({
-  anchorId = "agenda",
-  showAboveOffset = 80, // px: margen para “aparecer” un poco antes de llegar a Agenda
-}) {
-  const location = useLocation();
-  const phone = import.meta.env.VITE_WHATSAPP || "5491161402223";
-  const [hidden, setHidden] = useState(false);
-  const raf = useRef(0);
+export default function WhatsAppFab() {
+  const { pathname } = useLocation();
+  const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const header = document.getElementById("site-header");
+    let frame;
     const update = () => {
-      const el = document.getElementById(anchorId);
-      const rect = el?.getBoundingClientRect();
-      const directVisible = [...document.querySelectorAll('a[data-wa-location]:not([data-wa-location="floating"])')].some(link => {
+      if (!mobile.matches) {
+        setHidden(true);
+        return;
+      }
+      const top = Math.max(0, header?.getBoundingClientRect().bottom || 0);
+      const links = document.querySelectorAll('main a[data-wa-location], main a[href^="https://wa.me/"]');
+      const visible = Array.from(links).some(link => {
+        if (link.closest("details:not([open])")) return false;
         const box = link.getBoundingClientRect();
-        return box.width > 0 && box.height > 0 && box.top >= 0 && box.bottom <= window.innerHeight;
+        return box.width > 0 && box.height > 0 && box.top >= top && box.bottom <= window.innerHeight &&
+          box.left >= 0 && box.right <= window.innerWidth;
       });
-      setHidden(directVisible || (rect ? rect.top < window.innerHeight - showAboveOffset && rect.bottom > 0 : false));
+      const options = document.querySelector("#agenda-form details[open]")?.getBoundingClientRect();
+      const choosing = options && options.bottom > top && options.top < window.innerHeight;
+      setHidden(visible || !!choosing || !!document.getElementById("mobile-nav"));
     };
-    const onScroll = () => {
-      cancelAnimationFrame(raf.current);
-      raf.current = requestAnimationFrame(update);
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
     };
-    // Lazy routes can mount their form after the floating button's effect.
-    const observer = new MutationObserver(update);
-    observer.observe(document.body, { childList: true, subtree: true });
+    const resize = window.ResizeObserver && new ResizeObserver(schedule);
+    resize?.observe(document.querySelector("main"));
+    resize?.observe(header);
+    const changes = new MutationObserver(schedule);
+    changes.observe(document.getElementById("root"), { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     update();
-    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
-    window.addEventListener("resize", update);
     return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf.current);
-      document.removeEventListener("scroll", onScroll, true);
-      window.removeEventListener("resize", update);
+      cancelAnimationFrame(frame);
+      changes.disconnect();
+      resize?.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
-  }, [anchorId, showAboveOffset, location.pathname]);
+  }, [pathname]);
 
+  if (hidden) return null;
   return (
-    <motion.a
-      href={`https://wa.me/${phone}?text=${encodeURIComponent("Hola Nicolás, quisiera consultar disponibilidad para una primera entrevista.")}`}
-      data-wa-location="floating"
-      aria-label="Consultá hoy por WhatsApp para una primera entrevista"
-      target="_blank"
-      rel="noreferrer"
-      // Sin animación inicial; solo animamos cuando cambia "hidden"
-      initial={false}
-      animate={{ y: hidden ? 80 : 0, opacity: hidden ? 0 : 1 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
-      className="wa-attention fixed right-4 z-40 inline-flex items-center gap-3 rounded-full border border-white/30 p-1.5 pr-4 shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss"
-      aria-hidden={hidden ? "true" : "false"}
-      tabIndex={hidden ? -1 : 0}
-      style={{ bottom: "calc(16px + env(safe-area-inset-bottom, 0px))", pointerEvents: hidden ? "none" : "auto" }}
-    >
-      <span className="relative shrink-0" aria-hidden="true">
-        <img src="/media/consultorio-psicoanalisis-olivos-divan.webp" alt="" width="44" height="44" className="h-11 w-11 rounded-full object-cover object-[center_20%]" />
-        <span className="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full border-2 border-white bg-[#226a43] text-white"><MessageCircle className="h-3 w-3" /></span>
-      </span>
-      <span className="text-left leading-tight"><span className="block text-sm font-semibold">Consultá hoy</span><span className="mt-0.5 block text-xs text-white/90">Turnos por WhatsApp</span></span>
-    </motion.a>
+    <div className="wa-dock md:hidden">
+      <WhatsAppLink placement="floating" className="wa-floating">Consultar por WhatsApp</WhatsAppLink>
+    </div>
   );
 }

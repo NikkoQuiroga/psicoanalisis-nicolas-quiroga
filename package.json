@@ -10,6 +10,8 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender-seo-pages.js",
     "seo:prerender": "node scripts/prerender-seo-pages.js",
+    "test": "node --test tests/*.test.js",
+    "verificar:publicacion": "node scripts/verificar-publicacion.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },

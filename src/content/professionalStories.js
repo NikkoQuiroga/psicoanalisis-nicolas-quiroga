@@ -8,7 +8,7 @@ export const storyOrder = [
 export const professionalStories = {
   "sobrepensamiento-experiencia-personal": {
     slug: "sobrepensamiento-experiencia-personal",
-    path: "/sobrepensamiento-experiencia-personal",
+    path: "/sobrepensamiento-experiencia-personal/",
     label: "Sobrepensamiento",
     shortTitle: "Conocí el sobrepensamiento antes de estudiarlo",
     title: "Por qué me especialicé en sobrepensamiento | Nicolás Quiroga",
@@ -69,13 +69,13 @@ export const professionalStories = {
     ],
     note:
       "Este texto es un relato personal sobre el origen de una orientación profesional. No establece que todas las experiencias de sobrepensamiento tengan la misma causa ni reemplaza una evaluación clínica individual.",
-    serviceLink: "/sobrepensamiento-overthinking",
+    serviceLink: "/sobrepensamiento-overthinking/",
     serviceLabel: "Cómo trabajo el sobrepensamiento",
   },
 
   "rechazo-psicoanalisis-descubrimiento-lacan": {
     slug: "rechazo-psicoanalisis-descubrimiento-lacan",
-    path: "/rechazo-psicoanalisis-descubrimiento-lacan",
+    path: "/rechazo-psicoanalisis-descubrimiento-lacan/",
     label: "Psicoanálisis y Lacan",
     shortTitle: "Llegué al psicoanálisis discutiendo con él",
     title: "Por qué rechazaba el psicoanálisis y qué encontré en Lacan",
@@ -143,13 +143,13 @@ export const professionalStories = {
     ],
     note:
       "Este ensayo describe mi recorrido personal de formación. No pretende ofrecer una introducción completa a la obra de Freud o Lacan ni presentar al psicoanálisis como el único enfoque clínico posible.",
-    serviceLink: "/psicologo-olivos",
+    serviceLink: "/psicologo-olivos/",
     serviceLabel: "Mi práctica psicoanalítica en Olivos",
   },
 
   "viaje-monte-minobu-budismo-japon": {
     slug: "viaje-monte-minobu-budismo-japon",
-    path: "/viaje-monte-minobu-budismo-japon",
+    path: "/viaje-monte-minobu-budismo-japon/",
     label: "Minobu y budismo japonés",
     shortTitle: "En Minobu, pensar dejó de ser el único camino",
     title: "Viaje al monte Minobu: budismo, cuerpo y sobrepensamiento",
@@ -233,13 +233,13 @@ export const professionalStories = {
     ],
     note:
       "Esta crónica relata una experiencia personal de formación y práctica en Japón. No presenta el budismo como tratamiento psicológico ni equipara una experiencia espiritual con una intervención clínica.",
-    serviceLink: "/sobrepensamiento-overthinking",
+    serviceLink: "/sobrepensamiento-overthinking/",
     serviceLabel: "Sobrepensamiento, cuerpo y clínica",
   },
 
   "juan-jose-tapia-fortunato-maestro-psiquiatria": {
     slug: "juan-jose-tapia-fortunato-maestro-psiquiatria",
-    path: "/juan-jose-tapia-fortunato-maestro-psiquiatria",
+    path: "/juan-jose-tapia-fortunato-maestro-psiquiatria/",
     label: "Maestros y formación",
     shortTitle: "Lo que recibí de Juan José Tapia Fortunato",
     title: "Juan José Tapia Fortunato: mi maestro en psiquiatría",
@@ -255,7 +255,7 @@ export const professionalStories = {
     imageCaption:
       "La formación no está compuesta solamente por títulos: también por personas que modifican nuestra manera de preguntar y escuchar.",
     datePublished: "2026-08-15",
-    dateModified: "2026-08-15",
+    dateModified: "2026-12-14",
     readingTime: "5 minutos",
     topics: [
       "Juan José Tapia Fortunato",
@@ -305,7 +305,7 @@ export const professionalStories = {
     ],
     note:
       "Este artículo es un testimonio autobiográfico de Nicolás Quiroga. No pretende ser una biografía exhaustiva de Juan José Tapia Fortunato ni atribuirle citas textuales o posiciones que no estén documentadas.",
-    serviceLink: "/sobre-mi",
+    serviceLink: "/sobre-mi/",
     serviceLabel: "Conocer mi formación completa",
   },
 };

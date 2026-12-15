@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Análisis privado de Search Console
+docs/diagnostico-consultas-*.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
