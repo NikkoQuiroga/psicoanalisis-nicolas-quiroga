@@ -22,7 +22,7 @@ const pages = [
   ["/contacto/", "0.7", feeUpdated],
   ["/sobrepensamiento-overthinking/", "0.95", feeUpdated],
   ["/no-puedo-apagar-la-cabeza/", "0.95", feeUpdated],
-  ["/sobre-mi/", "0.8"],
+  ["/sobre-mi/", "0.8", "2026-12-27"],
   ["/faq/", "0.7", feeUpdated],
   ["/ubicacion/", "0.7"],
   ["/testimonios/", "0.6"],

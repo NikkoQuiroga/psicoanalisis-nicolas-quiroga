@@ -299,27 +299,73 @@ export default function SobreMi() {
         </a>
       </section>
 
-      <section className="relative overflow-hidden border-y border-black/10 bg-[#F1E9DC]">
+      <section id="illusioterapia" aria-labelledby="illusioterapia-titulo" className="relative overflow-hidden border-y border-black/10 bg-[#F1E9DC]">
         <img
           src="/media/suminagashi-tinta-pensamiento.webp"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.075] mix-blend-multiply"
         />
-        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-[0.82fr_1.18fr] md:py-16">
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-10 md:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
           <div>
             <p className="text-xs uppercase tracking-[0.24em] text-sumi/55">Illusioterapia</p>
-            <h2 className="h-serif mt-2 text-3xl font-semibold md:text-5xl">
-              Meditaciones guiadas para dormir y dejar de sobrepensar.
+            <h2 id="illusioterapia-titulo" className="h-serif mt-2 text-3xl font-semibold md:text-5xl">
+              Cómo terminé grabando meditaciones para dormir
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-sumi/70 md:text-base">
-              Escribo y grabo prácticas para Illusioterapia, un canal de YouTube con
-              más de 1 millón de suscriptores. Ahí el trabajo es más directo:
-              acompañar a alguien que está despierto a la noche, acelerado, tomado por
-              la cabeza.
-            </p>
+            <div className="mt-4 space-y-4 text-base leading-relaxed text-sumi/75">
+              <p>
+                Una noche, allá por 2011, volviendo del consultorio de{" "}
+                <Link to="/juan-jose-tapia-fortunato-maestro-psiquiatria/" className="font-medium underline underline-offset-4">
+                  Juan José Tapia Fortunato
+                </Link>, me propuse dejar de fumar.
+              </p>
+              <p>
+                En esa época estudiaba Psicología y trabajaba con Juan José.
+                Con él había aprendido a meditar. Me acuerdo de un ejercicio en el que,
+                mientras lo escuchabas, ibas recorriendo con la atención el cuerpo,
+                de los pies a la cabeza. Y se me ocurrió que podía grabar algo parecido
+                para escucharlo yo cuando me agarraran ganas de fumar.
+              </p>
+              <p>
+                Bueno, si era para escucharlo yo, ¿qué hacía en YouTube?
+              </p>
+              <p>
+                A esa altura ya se me había ocurrido armar todo un programa para dejar
+                de fumar. Grabé un par de meditaciones y las subí. Una de ellas, la que
+                había hecho para calmar un poco la ansiedad y la angustia de dejar el
+                cigarrillo, en un mes, un mes y medio, tuvo un millón de reproducciones.
+              </p>
+              <p>
+                YouTube me invitó a monetizar el canal y yo todavía tenía que pensar
+                cómo se iba a llamar. Así fue que creé Illusioterapia.
+              </p>
+              <p>
+                ¿Y la música? Ya estaba ahí, de fondo, mientras yo hablaba. Mucha gente
+                me escribía para contarme cuánto se había relajado con esa meditación.
+                Entonces empecé a subir también la música sola, sin mi voz, para
+                relajarse, para dormir. Y de a poco fui dejando de lado el programa
+                para dejar de fumar.
+              </p>
+              <p>
+                Cada tanto, en un video que subí en 2017, alguien me cuenta que cuando empezó
+                a escuchar esa música iba al colegio y que ahora está en la universidad
+                y la sigue escuchando. A mí me cuesta hacerme una idea de lo que es un
+                millón de reproducciones. Pero ahí caigo en la cuenta de que,
+                durante todos esos años, esa persona se fue a dormir con la misma música.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-col items-start gap-3 text-sm font-medium">
+              <a href="https://illusioterapia.com/historia.html" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 underline underline-offset-4">
+                Cómo fue que terminé haciendo música para dormir
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+              <a href="https://illusioterapia.com/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 underline underline-offset-4">
+                Escuchar la música de esta noche
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             {meditations.map((item) => (
               <article key={item.href} className="overflow-hidden rounded-2xl border border-black/10 bg-white/80 shadow-sm">
                 <iframe

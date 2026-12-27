@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, Video } from "lucide-react";
@@ -6,7 +6,7 @@ import AgendaForm from "../components/AgendaForm.jsx";
 import PageMeta from "../components/PageMeta.jsx";
 import SessionExamples from "../components/SessionExamples.jsx";
 import WhatsAppLink from "../components/WhatsAppLink.jsx";
-import { featuredReview } from "../content/testimonials.js";
+import { featuredReview, reviewHighlights } from "../content/testimonials.js";
 import { SITE_URL } from "../seo/site.js";
 import { argentinaFee } from "../content/fees.js";
 
@@ -30,6 +30,26 @@ function InkLine() {
 }
 
 export default function Home() {
+  const [review, setReview] = useState(featuredReview);
+  const selected = useRef(false);
+
+  useEffect(() => {
+    if (selected.current) return;
+    selected.current = true;
+    const key = "home-review-index";
+    let index = Math.floor(Math.random() * reviewHighlights.length);
+    try {
+      const last = window.localStorage.getItem(key);
+      if (last !== null && reviewHighlights[last]?.quote) {
+        index = (Number(last) + 1) % reviewHighlights.length;
+      }
+      window.localStorage.setItem(key, String(index));
+    } catch {
+      // Private browsing may block storage. Keep the random selection.
+    }
+    setReview(reviewHighlights[index]);
+  }, []);
+
   return (
     <>
       <PageMeta
@@ -76,10 +96,10 @@ export default function Home() {
 
       <section id="home-reviews" className="home-review" aria-label="Opiniones">
         <figure>
-          <blockquote cite={featuredReview.href}>«{featuredReview.quote}»</blockquote>
+          <blockquote cite={review.href}>«{review.quote}»</blockquote>
           <figcaption>
-            {featuredReview.name} · <a href={featuredReview.href} target="_blank" rel="noopener noreferrer">
-              {featuredReview.source} <ArrowUpRight size={14} aria-hidden="true" />
+            {review.name} · <a href={review.href} target="_blank" rel="noopener noreferrer">
+              {review.source} <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </figcaption>
         </figure>

@@ -249,13 +249,13 @@ export const professionalStories = {
     heading: "Lo que recibí de Juan José Tapia Fortunato.",
     lead:
       "Juan José Tapia Fortunato fue mi maestro en psiquiatría. Este texto no intenta reconstruir toda su biografía ni hablar en su nombre. Es un testimonio personal sobre el lugar que tuvo en mi formación y sobre aquello que significa recibir una enseñanza clínica de otra persona.",
-    image: "/media/lic-rodrigo-nicolas-quiroga-martinez.webp",
+    image: "/media/nicolas-quiroga-consultorio-japones.webp",
     imageAlt:
-      "Nicolás Quiroga, psicólogo y psicoanalista clínico, durante su recorrido de formación profesional",
+      "Nicolás Quiroga sentado en su consultorio",
     imageCaption:
       "La formación no está compuesta solamente por títulos: también por personas que modifican nuestra manera de preguntar y escuchar.",
     datePublished: "2026-08-15",
-    dateModified: "2026-12-14",
+    dateModified: "2026-12-27",
     readingTime: "5 minutos",
     topics: [
       "Juan José Tapia Fortunato",
@@ -286,6 +286,7 @@ export const professionalStories = {
         paragraphs: [
           "Mi recorrido posterior se orientó hacia el psicoanálisis. Sin embargo, no pienso ese movimiento como la sustitución de un campo por otro. La formación en psiquiatría dejó una atención hacia la gravedad, los límites, el cuerpo y las situaciones en las que escuchar también requiere saber cuándo es necesario articular con otros profesionales.",
           "El psicoanálisis agregó otra dimensión: la escucha de las palabras, de la repetición y de la posición singular de quien consulta. Ambas dimensiones no se funden en una mezcla indiferenciada, pero pueden impedir que la clínica se vuelva estrecha.",
+          "Me acuerdo de un ejercicio que hacía con Juan José en el que uno iba recorriendo el cuerpo de los pies a la cabeza, guiado por su voz. Años después, si vos me preguntás qué aprendí de él, quizás se me ocurra hablarte de psiquiatría y me olvide de contarte que con Juan José aprendí a meditar.",
         ],
       },
       {

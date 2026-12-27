@@ -63,6 +63,25 @@ test("La portada muestra un solo ejemplo y atribuye la opinión a su fuente sin 
   }
 });
 
+test("Illusioterapia tiene un relato propio y conserva las muestras de meditación", () => {
+  const about = page("/sobre-mi/");
+  const section = about.match(/<section id="illusioterapia".*?<\/section>/s)?.[0];
+  assert.ok(section);
+  for (const text of [
+    "Cómo terminé grabando meditaciones para dormir",
+    "Así fue que creé Illusioterapia.",
+    'href="/juan-jose-tapia-fortunato-maestro-psiquiatria/"',
+    'href="https://illusioterapia.com/historia.html"',
+    'href="https://illusioterapia.com/"',
+    'src="https://www.youtube.com/embed/IQmN2RUYNac"',
+    'src="https://www.youtube.com/embed/hk6bPL0cWYg"',
+  ]) assert.ok(section.includes(text), text);
+  const story = page("/juan-jose-tapia-fortunato-maestro-psiquiatria/");
+  assert.match(story, /con Juan José aprendí a meditar.*Por qué nombrar a un maestro/s);
+  assert.match(story, /src="\/media\/nicolas-quiroga-consultorio-japones.webp"/);
+  assert.doesNotMatch(story, /\/media\/lic-rodrigo-nicolas-quiroga-martinez.webp/);
+});
+
 test("Sitemap, contenido, metadatos, enlaces internos y datos estructurados", () => {
   assert.ok(urls.length >= 24);
   assert.equal(new Set(urls).size, urls.length);
