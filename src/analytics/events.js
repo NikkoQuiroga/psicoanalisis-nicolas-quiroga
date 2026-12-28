@@ -1,6 +1,6 @@
 import { SITE_URL } from "../seo/site.js";
 
-const measurementId = "G-V9C2QBKL0X";
+const measurementId = "G-1G9XFEHZ3C";
 const pixelId = "857300384002896";
 const pages = new Map([
   ["/", "Inicio"],
@@ -36,8 +36,34 @@ export function referralOrigin(referrer) {
 let sendEvent;
 let previousPath;
 let pageReferrer;
+const seen = new Set();
 
-// The published Google stream automatically monitors history and outbound URLs.
+function once(name, fields = {}) {
+  const key = name + (fields.percent_scrolled || "");
+  if (!sendEvent || !previousPath || seen.has(key)) return;
+  seen.add(key);
+  sendEvent(name, { ...pageInfo(previousPath), page_referrer: pageReferrer, ...fields });
+}
+
+export function agendaVisible() {
+  once("agenda_view");
+}
+
+export function preferencesOpened() {
+  once("preferences_open");
+}
+
+function onScroll() {
+  const range = document.documentElement.scrollHeight - window.innerHeight;
+  if (range <= 0 || window.scrollY <= 0) return;
+  for (const percent_scrolled of [25, 50, 75, 90]) {
+    if (window.scrollY * 100 >= range * percent_scrolled) {
+      once("scroll_depth", { percent_scrolled });
+    }
+  }
+}
+
+// Isolate tags even if enhanced measurement is enabled later.
 // Run the tags in a separate document with no links, inputs or route changes.
 // Only the allowlisted event properties below cross into that document.
 export function startMeasurement() {
@@ -77,6 +103,7 @@ export function startMeasurement() {
       modality: link.dataset.waModality || "unspecified",
     });
   }
+  document.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("click", onContact, true);
   document.addEventListener("auxclick", onContact, true);
   trackPage(window.location.pathname);
@@ -86,6 +113,7 @@ export function trackPage(pathname) {
   const path = pathname.replace(/\/+$/, "") + "/";
   if (!sendEvent || previousPath === path || path === "/psicoanalista-olivos/") return;
   pageReferrer = previousPath ? pageInfo(previousPath).page_location : referralOrigin(document.referrer);
+  seen.clear();
   previousPath = path;
   sendEvent("page_view", { ...pageInfo(path), page_referrer: pageReferrer }, measurementId, pixelId);
 }

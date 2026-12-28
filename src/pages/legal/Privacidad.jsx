@@ -26,7 +26,7 @@ export default function Privacidad() {
             <ul className="list-disc pl-5 space-y-1">
               <li>Los datos que elegís compartir al enviar un mensaje por correo o WhatsApp.</li>
               <li>El selector de horarios prepara un borrador en tu navegador. El sitio no guarda tus preferencias. Al abrir WhatsApp se comparte el borrador con ese servicio. Solo lo recibo si tocás Enviar.</li>
-              <li>Datos de navegación y cookies de medición de Google Analytics y Meta Pixel. Cuento las visitas y los clics de contacto sin incluir el texto del borrador en esos eventos.</li>
+              <li>Datos de navegación y cookies de medición de Google Analytics y Meta Pixel. Mido las visitas, el desplazamiento por la página, la visualización de la agenda, la apertura de preferencias y los clics de contacto. Estos eventos no incluyen horarios ni el texto del mensaje.</li>
             </ul>
           </section>
 

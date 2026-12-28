@@ -1,9 +1,25 @@
-import React, { useState } from "react";
+import { agendaVisible, preferencesOpened } from "../analytics/events.js";
+import { useLocation } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
 import WhatsAppLink from "./WhatsAppLink.jsx";
 import { whatsAppDraft } from "../utils/wa.js";
 import { argentinaFee } from "../content/fees.js";
 
 export default function AgendaForm({ onlineOnly = false, compact = false }) {
+  const panel = useRef(null);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.intersectionRatio >= 0.5)) {
+        agendaVisible();
+        observer.disconnect();
+      }
+    }, { threshold: 0.5 });
+    observer.observe(panel.current);
+    return () => observer.disconnect();
+  }, [pathname]);
+
   const [mode, setMode] = useState("");
   const [period, setPeriod] = useState("");
   const [timing, setTiming] = useState("");
@@ -13,7 +29,7 @@ export default function AgendaForm({ onlineOnly = false, compact = false }) {
   const options = { modality, period, timing };
 
   return (
-    <div className={compact ? "grid min-w-0 gap-2" : "grid min-w-0 gap-4"}>
+    <div ref={panel} className={compact ? "grid min-w-0 gap-2" : "grid min-w-0 gap-4"}>
       {!compact && (
         <p className="text-sm leading-relaxed text-sumi/80">
           <strong>40 minutos por sesión</strong> · {onlineOnly ? "Online" : "Olivos u online"}<br />
@@ -28,7 +44,10 @@ export default function AgendaForm({ onlineOnly = false, compact = false }) {
         </p>
       )}
       <details className={compact ? "js-only min-w-0" : "js-only min-w-0 border-t border-black/15 pt-4"}
-        onToggle={event => setExpanded(event.currentTarget.open)}>
+        onToggle={event => {
+          setExpanded(event.currentTarget.open);
+          if (event.currentTarget.open) preferencesOpened();
+        }}>
         <summary className="cursor-pointer text-sm font-semibold">
           {compact ? "Agregar mis preferencias" : onlineOnly ? "Agregar horarios al mensaje (opcional)" : "Agregar modalidad u horarios al mensaje (opcional)"}
         </summary>
