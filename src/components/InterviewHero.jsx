@@ -25,7 +25,7 @@ const variants = {
   },
   online: {
     title: "Psicoanálisis online en Argentina | Psicólogo Nicolás Quiroga",
-    description: "Sesiones de psicoanálisis online en español con Nicolás Quiroga, psicólogo UBA. Cómo es la primera videollamada, cuánto cuesta y cómo consultar horarios.",
+    description: `Psicoanálisis online para adultos con Nicolás Quiroga, psicólogo UBA. Videollamadas de 40 minutos. ${argentinaFee} ARS en Argentina y USD 35 desde el exterior.`,
     image: studio,
     label: "Psicoanálisis online en Argentina",
     intro: "¿Por dónde empiezo",
@@ -50,6 +50,7 @@ export default function InterviewHero({ variant }) {
         description={copy.description}
       />
       <Helmet>
+        <link rel="preload" as="image" media="(min-width: 768px)" href={copy.image} />
         <meta property="og:image" content={SITE_URL + copy.image} />
         <meta property="og:image:alt" content={alt} />
         <meta name="twitter:image" content={SITE_URL + copy.image} />

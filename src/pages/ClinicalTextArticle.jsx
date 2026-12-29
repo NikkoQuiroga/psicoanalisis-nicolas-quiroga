@@ -57,7 +57,7 @@ export default function ClinicalTextArticle() {
       <article>
         <header className="relative overflow-hidden border-b border-black/10 bg-[#F1E9DC]">
           <img
-            src="/media/suminagashi-tinta-pensamiento.webp"
+            src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover opacity-[0.065] mix-blend-multiply"
@@ -92,6 +92,12 @@ export default function ClinicalTextArticle() {
             ))}
           </div>
 
+          {text.related && (
+            <p className="mt-8">
+              <Link className="underline underline-offset-4" to={text.related.path}>{text.related.label}</Link>
+            </p>
+          )}
+
           <aside className="mt-10 rounded-3xl border border-black/10 bg-white/72 p-6 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-sumi/45">
               Consulta
@@ -100,7 +106,7 @@ export default function ClinicalTextArticle() {
               Si esto toca algo de tu historia, podemos trabajarlo.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-sumi/70">
-              Atiendo como psicólogo en Olivos y online. La primera entrevista sirve
+              Atiendo como <Link className="underline underline-offset-4" to="/psicologo-olivos/">psicólogo en Olivos</Link> y online. La primera entrevista sirve
               para ubicar qué está pasando y si este encuadre tiene sentido para vos.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">

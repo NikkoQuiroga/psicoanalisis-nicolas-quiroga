@@ -42,8 +42,8 @@ export default function SobrepensamientoOverthinking() {
   return (
     <>
       <PageMeta
-        title="Sobrepensamiento y ansiedad | Psicólogo en Olivos"
-        description="Psicólogo en Olivos y online para sobrepensamiento, ansiedad, insomnio y autoexigencia. Psicoanálisis clínico con recursos de mindfulness cuando ayudan."
+        title="Sobrepensamiento y ansiedad | ¿Por qué pienso tanto?"
+        description="Repasar conversaciones y anticipar problemas puede ocupar gran parte del día. Cómo trabajo el sobrepensamiento en consulta, en Olivos y online."
       />
       <Helmet>
         <meta
@@ -54,7 +54,7 @@ export default function SobrepensamientoOverthinking() {
 
       <section className="relative overflow-hidden border-b border-black/10 bg-[#e8e5df]">
         <img
-          src="/media/suminagashi-tinta-pensamiento.webp"
+          src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.08] mix-blend-multiply"
@@ -65,7 +65,7 @@ export default function SobrepensamientoOverthinking() {
               Psicólogo en Olivos · sobrepensamiento
             </p>
             <h1 className="h-serif mt-3 max-w-3xl text-4xl font-semibold leading-tight md:text-6xl">
-              No poder apagar la cabeza también es un modo de sufrir.
+              ¿Por qué le doy tantas vueltas a todo?
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-sumi/75">
               Revisar lo que dijiste, anticipar problemas o buscar una certeza antes
@@ -75,7 +75,7 @@ export default function SobrepensamientoOverthinking() {
             <div className="mt-7 flex flex-wrap gap-3">
               <WhatsAppLink placement="landing_hero" />
               <Link to="/no-puedo-apagar-la-cabeza/" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold">
-                Reconocer lo que te pasa
+                Cuando pensar te impide dormir
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

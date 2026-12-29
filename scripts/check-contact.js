@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { argentinaFee } from "../src/content/fees.js";
 import { SITE_URL } from "../src/seo/site.js";
 import { modalityForPath, whatsAppURL } from "../src/utils/wa.js";
 
@@ -11,6 +12,10 @@ export const entryPoints = new Map([
 ]);
 
 export function checkContact(route, html) {
+  if (["/", "/psicologo-olivos/", "/psicoanalisis-online/"].includes(route)) {
+    const fees = html.split("</head>").pop().match(/\$\d{1,3}(?:\.\d{3})+/g) || [];
+    assert.deepEqual([...new Set(fees)], [argentinaFee], "Revisar honorarios en " + route);
+  }
   const placement = entryPoints.get(route);
   const links = Array.from(html.matchAll(/<a\s[^>]*>/g), match => match[0]);
   const contact = links.filter(tag => tag.includes('data-wa-location="' + placement + '"'));

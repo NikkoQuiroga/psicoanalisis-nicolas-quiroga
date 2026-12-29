@@ -19,7 +19,6 @@ export default function SiteSEO() {
     "https://www.doctoraliar.com/nicolas-quiroga/psicologo/olivos",
     "https://buscopsi.com/psicologo/nicolas-quiroga/",
     linkedInUrl,
-    academicWorkUrl,
   ];
 
   const person = {
@@ -68,6 +67,7 @@ export default function SiteSEO() {
     telephone: `+${phone}`,
     sameAs: professionalProfiles,
     subjectOf: [
+      { "@type": "WebPage", url: academicWorkUrl },
       { "@type": "WebPage", name: "Sobre mí", url: `${site}/sobre-mi/` },
       {
         "@type": "Article",
@@ -94,9 +94,6 @@ export default function SiteSEO() {
       "Psicoanálisis online",
       "Psicoanalista en Olivos",
       "Psicólogo en Olivos",
-      "Psicologo Olivos",
-      "Psicólogo Olivos",
-      "Psicologo en Olivos",
       "Psicólogo Vicente López",
       "Psicoanalista zona norte Buenos Aires",
       "Sobrepensamiento",
@@ -119,7 +116,7 @@ export default function SiteSEO() {
 
   const localBusiness = {
     "@context": "https://schema.org",
-    "@type": "Psychologist",
+    "@type": "LocalBusiness",
     "@id": `${site}/#practice`,
     name: "Lic. Nicolás Quiroga — Psicólogo y psicoanalista clínico en Olivos y online",
     url: site,
@@ -127,16 +124,9 @@ export default function SiteSEO() {
     image: defaultImage,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Olivos, Vicente López",
       addressLocality: "Olivos",
       addressRegion: "Buenos Aires",
-      postalCode: "1636",
       addressCountry: "AR",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: -34.5138,
-      longitude: -58.4943,
     },
     areaServed: [
       { "@type": "City", name: "Olivos" },
@@ -144,7 +134,6 @@ export default function SiteSEO() {
       { "@type": "AdministrativeArea", name: "Zona Norte Buenos Aires" },
       { "@type": "Country", name: "Argentina" },
     ],
-    priceRange: "$$$",
     email: "lic.nicolasquiroga@outlook.com",
     founder: { "@id": `${site}/sobre-mi/#nicolas-quiroga` },
     openingHoursSpecification: [
@@ -155,7 +144,7 @@ export default function SiteSEO() {
         closes: "21:00",
       },
     ],
-    sameAs: [...professionalProfiles, `https://wa.me/${phone}`],
+    sameAs: professionalProfiles,
     description:
       "Psicólogo y psicoanalista clínico en Olivos y online. Sesiones individuales para sobrepensamiento, ansiedad e insomnio, incorporando mindfulness y meditación cuando ayudan a ubicar cuerpo y respiración.",
     knowsAbout: [
@@ -168,38 +157,15 @@ export default function SiteSEO() {
       "Psicoanálisis online",
       "Mindfulness clínico",
     ],
-    availableService: [
-      {
-        "@type": "MedicalTherapy",
-        "@id": `${site}/psicologo-olivos/#service`,
-        name: "Psicólogo en Olivos y psicoanálisis clínico presencial",
-        description:
-          "Atención presencial en Olivos, Vicente López, para adultos con sobrepensamiento, ansiedad, insomnio, autoexigencia y repetición.",
-        areaServed: { "@type": "City", name: "Olivos" },
-        url: `${site}/psicologo-olivos/`,
+    makesOffer: ["psicologo-olivos", "psicoanalisis-online"].map(slug => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        "@id": `${site}/${slug}/#service`,
+        name: slug === "psicologo-olivos" ? "Psicoanálisis presencial en Olivos" : "Psicoanálisis online",
+        url: `${site}/${slug}/`,
       },
-      {
-        "@type": "MedicalTherapy",
-        "@id": `${site}/psicoanalisis-online/#service`,
-        name: "Psicoanálisis clínico online",
-        description:
-          "Sesiones online para Argentina y exterior, con encuadre psicoanalítico y recursos de mindfulness o meditación cuando tienen sentido clínico.",
-        areaServed: { "@type": "Country", name: "Argentina" },
-        url: `${site}/psicoanalisis-online/`,
-      },
-      {
-        "@type": "MedicalTherapy",
-        "@id": `${site}/no-puedo-apagar-la-cabeza/#service`,
-        name: "Consulta por sobrepensamiento y ansiedad",
-        description:
-          "Primera entrevista para ubicar sobrepensamiento, ansiedad, insomnio, autoexigencia o dificultad para apagar la cabeza.",
-        areaServed: [
-          { "@type": "City", name: "Olivos" },
-          { "@type": "Country", name: "Argentina" },
-        ],
-        url: `${site}/no-puedo-apagar-la-cabeza/`,
-      },
-    ],
+    })),
     potentialAction: {
       "@type": "ContactAction",
       target: [contactUrl, `https://wa.me/${phone}`],

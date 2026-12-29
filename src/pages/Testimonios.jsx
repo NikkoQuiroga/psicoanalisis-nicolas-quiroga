@@ -26,9 +26,7 @@ export default function Testimonios() {
     url,
     inLanguage: "es-AR",
     about: {
-      "@type": "Psychologist",
-      name: "Lic. Nicolás Quiroga",
-      areaServed: ["Olivos", "Vicente López", "Argentina"],
+      "@id": `${site}/sobre-mi/#nicolas-quiroga`,
     },
   };
 

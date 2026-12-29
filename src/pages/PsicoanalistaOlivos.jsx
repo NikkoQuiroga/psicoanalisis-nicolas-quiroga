@@ -1,5 +1,4 @@
 import InterviewHero from "../components/InterviewHero.jsx";
-import { phone } from "../utils/wa.js";
 import { SITE_URL } from "../seo/site.js";
 import React from "react";
 import { Helmet } from "@dr.pogodin/react-helmet";
@@ -37,14 +36,9 @@ export default function PsicoanalistaOlivos() {
     "@type": "Service",
     name: "Psicólogo en Olivos y psicoanálisis presencial",
     serviceType: "Psicología clínica y psicoanálisis",
-    provider: {
-      "@type": "Psychologist",
-      name: "Lic. Nicolás Quiroga",
-      jobTitle: "Psicólogo y psicoanalista clínico",
-      url: site,
-      telephone: `+${phone}`,
-      sameAs: professionalProfiles.map((profile) => profile.href),
-    },
+    "@id": `${site}/psicologo-olivos/#service`,
+    url: `${site}/psicologo-olivos/`,
+    provider: { "@id": `${site}/sobre-mi/#nicolas-quiroga` },
     areaServed: [
       { "@type": "City", name: "Olivos" },
       { "@type": "AdministrativeArea", name: "Vicente López" },
@@ -62,13 +56,13 @@ export default function PsicoanalistaOlivos() {
         <div className="reading-columns">
           <div>
             <p className="home-eyebrow">Olivos, Vicente López</p>
-            <h2>El consultorio</h2>
+            <h2>Consultorio cerca de la estación Olivos</h2>
             <img className="mt-5 aspect-[5/4] w-full rounded-2xl object-cover object-[center_30%] md:hidden"
               src="/media/consultorio-psicoanalisis-olivos-divan.webp" alt="El diván del consultorio en Olivos"
               loading="lazy" width="1024" height="1536" />
           </div>
           <div>
-            <p>Atiendo a adultos en la zona de Av. del Libertador, cerca de la estación Olivos, en Zona Norte. Si venís desde La Lucila, Florida o Martínez, podés consultar las referencias para llegar.</p>
+            <p>Atiendo a adultos en la zona de Av. del Libertador, cerca de la estación Olivos, en Zona Norte. Si venís en tren desde La Lucila o Martínez, la referencia es la estación Olivos del ramal Tigre de la línea Mitre. Te paso la dirección exacta cuando confirmamos el turno.</p>
             <p>La atención es particular. Te cuento qué horarios tengo disponibles y, antes de venir, acordamos el día y la forma de pago.</p>
             <Link to="/ubicacion/" className="home-text-link">Ver ubicación y cómo llegar</Link>
           </div>
@@ -83,6 +77,7 @@ export default function PsicoanalistaOlivos() {
           <div>
             <p>Podés contarme qué te pasó esta semana, qué te viene quitando el sueño o por qué decidiste buscar un psicólogo. Si hiciste terapia antes, también me interesa saber qué te sirvió y qué te resultó difícil.</p>
             <p>Trabajo con personas que consultan por ansiedad, sobrepensamiento, autoexigencia o conflictos que se repiten. Podemos ir poniéndole palabras a eso que te preocupa, aunque todavía te cueste explicarlo.</p>
+            <p><Link className="underline underline-offset-4" to="/blog/primera-sesion-psicologo/">¿Qué puedo decir en la primera sesión si me quedo en blanco?</Link></p>
             <p>Al final de la entrevista conversamos sobre cómo seguir, con qué frecuencia encontrarnos y las dudas que te hayan quedado.</p>
             <Link to="/sobre-mi/" className="home-text-link">Mi recorrido como psicólogo y psicoanalista</Link>
           </div>

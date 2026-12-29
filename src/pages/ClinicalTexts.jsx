@@ -9,13 +9,13 @@ export default function ClinicalTexts() {
   return (
     <>
       <PageMeta
-        title="Textos clínicos | Psicólogo en Olivos — Nicolás Quiroga"
+        title="Blog de psicoanálisis y psicología | Nicolás Quiroga"
         description="Textos clínicos de Nicolás Quiroga sobre sobrepensamiento, ansiedad, insomnio, angustia existencial y psicoanálisis online."
       />
 
       <section className="relative overflow-hidden border-b border-black/10 bg-[#F1E9DC]">
         <img
-          src="/media/suminagashi-tinta-pensamiento.webp"
+          src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.07] mix-blend-multiply"
@@ -25,7 +25,7 @@ export default function ClinicalTexts() {
             Textos clínicos
           </p>
           <h1 className="h-serif mt-3 max-w-3xl text-4xl font-semibold leading-tight md:text-6xl">
-            Algunas formas de nombrar eso que insiste.
+            Preguntas sobre terapia y psicoanálisis
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-sumi/75 md:text-lg">
             No son consejos rápidos. Son textos para rodear preguntas que aparecen en consulta:

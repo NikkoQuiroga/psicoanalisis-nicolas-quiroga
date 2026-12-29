@@ -88,7 +88,7 @@ export default function SobreMi() {
     <>
       <PageMeta
         title="Sobre mí — Nicolás Quiroga, psicólogo en Olivos"
-        description="Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico. Formación UBA, psicoanálisis lacaniano, mindfulness, meditación y budismo japonés."
+        description="Soy Nicolás Quiroga, psicólogo egresado de la UBA. Mi orientación clínica es el psicoanálisis lacaniano. Atiendo a adultos en Olivos y online."
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(profileSchema)}</script>
@@ -96,7 +96,7 @@ export default function SobreMi() {
 
       <section className="relative overflow-hidden border-b border-black/10 bg-[#F1E9DC]">
         <img
-          src="/media/suminagashi-tinta-pensamiento.webp"
+          src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.07] mix-blend-multiply"
@@ -159,7 +159,7 @@ export default function SobreMi() {
 
       <section className="relative overflow-hidden border-y border-black/10 bg-[#F1E9DC]">
         <img
-          src="/media/suminagashi-tinta-pensamiento.webp"
+          src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.055] mix-blend-multiply"
@@ -220,7 +220,7 @@ export default function SobreMi() {
 
       <section className="relative overflow-hidden border-y border-black/10 bg-white/60">
         <img
-          src="/media/suminagashi-tinta-pensamiento.webp"
+          src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.045] mix-blend-multiply"
@@ -301,7 +301,7 @@ export default function SobreMi() {
 
       <section id="illusioterapia" aria-labelledby="illusioterapia-titulo" className="relative overflow-hidden border-y border-black/10 bg-[#F1E9DC]">
         <img
-          src="/media/suminagashi-tinta-pensamiento.webp"
+          src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.075] mix-blend-multiply"
@@ -398,10 +398,17 @@ export default function SobreMi() {
           <div className="rounded-3xl border border-black/10 bg-white/75 p-6">
             <h2 className="font-semibold">Recorrido</h2>
             <p className="mt-2 text-sm leading-relaxed text-sumi/70">
-              UBA, psicoanálisis lacaniano, mindfulness, meditación y una experiencia
-              de práctica budista en Japón. No como mezcla decorativa, sino como una
-              pregunta que se fue armando con los años: qué hacer cuando pensar más ya
-              no alcanza.
+              Me recibí de psicólogo en la UBA. Mi orientación clínica es el psicoanálisis lacaniano.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-sumi/70">
+              El trabajo en análisis lleva tiempo. Cuando el malestar apremia, a veces
+              propongo una práctica de mindfulness o de meditación como recurso
+              complementario para buscar un alivio más inmediato.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-sumi/70">
+              En Japón, a través de la práctica budista, descubrí en mi propia experiencia
+              algo que el psicoanálisis llama la falta estructural. Por más que uno consiga
+              lo que desea, siempre queda algo por desear.
             </p>
           </div>
 

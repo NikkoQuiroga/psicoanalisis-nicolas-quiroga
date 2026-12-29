@@ -63,13 +63,13 @@ export default function NoPuedoApagarLaCabeza() {
   return (
     <>
       <PageMeta
-        title="No podés apagar la cabeza | Psicólogo en Olivos y online"
-        description="Psicólogo en Olivos y online para sobrepensamiento, ansiedad e insomnio. Psicoanálisis clínico con recursos de mindfulness y meditación cuando ayudan."
+        title="No puedo apagar la cabeza para dormir | Nicolás Quiroga"
+        description="Te acostás y empezás a repasar conversaciones o a anticipar el día de mañana. Una mirada desde el psicoanálisis sobre lo que te quita el sueño."
       />
 
       <section className="relative overflow-hidden border-b border-black/10 bg-[#F1E9DC] text-sumi">
         <img
-          src="/media/suminagashi-tinta-pensamiento.webp"
+          src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.08] mix-blend-multiply"
@@ -85,10 +85,10 @@ export default function NoPuedoApagarLaCabeza() {
               Psicólogo en Olivos y online · sobrepensamiento
             </div>
             <h1 className="h-serif mt-4 text-5xl font-semibold leading-[0.96] md:text-7xl">
-              ¿Qué pasa cuando intentás apagar la cabeza?
+              ¿Por qué no puedo apagar la cabeza para dormir?
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-sumi/75 md:text-lg">
-              Tal vez repasás lo que dijiste, lo que el otro quiso decir o lo que podrías
+              Te acostás y repasás lo que dijiste, lo que el otro quiso decir o lo que podrías
               haber hecho distinto. ¿En qué momento pensar en eso empezó a quitarte el descanso?
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -152,26 +152,16 @@ export default function NoPuedoApagarLaCabeza() {
             </h2>
           </div>
           <div className="space-y-4 text-sm leading-relaxed text-sumi/75 md:text-base">
-            <p>
-              Te acostás cansado, pero aparece la lista. Trabajo. Vínculos. Errores.
-              Decisiones. Algo que dijiste. Algo que no dijiste.
-            </p>
-            <p>
-              Desde afuera funcionás. Respondés, cumplís, resolvés. Pero por dentro
-              hay una escena que sigue prendida, como si descansar fuera bajar la
-              guardia.
-            </p>
-            <p>
-              Por lo tanto, no alcanza con decir “pensá menos”. Si fuera tan simple,
-              ya lo habrías hecho.
-            </p>
+            <p>Apagás la luz y te acordás de un mensaje que mandaste a la tarde. Abrís el celular para ver si sonaste cortante. Al releerlo, te preguntás por qué te contestaron con un simple “dale”. Cuando mirás la hora pasó media hora.</p>
+            <p>Si me contaras esa noche en sesión, te preguntaría qué respuesta esperabas. Tal vez querías saber si la otra persona seguía enojada. ¿Qué habías dejado pendiente en esa conversación?</p>
+            <p>También podemos distinguir si te pasa al acostarte o si venís <Link className="underline underline-offset-4" to="/sobrepensamiento-overthinking/">dándole vueltas a lo mismo durante el día</Link>. ¿Qué cambia cuando se termina la jornada?</p>
           </div>
         </div>
       </section>
 
       <section className="relative overflow-hidden border-y border-black/10 bg-white/55">
         <img
-          src="/media/suminagashi-tinta-pensamiento.webp"
+          src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-[0.05] mix-blend-multiply"
@@ -343,6 +333,7 @@ export default function NoPuedoApagarLaCabeza() {
               </a>
             ))}
           </div>
+          <p className="mt-5"><Link className="underline underline-offset-4" to="/blog/insomnio-las-3-de-la-manana/">¿Qué pasa si me despierto a las tres de la mañana y vuelvo a pensar en todo?</Link></p>
           <Link to="/testimonios/" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">
             Ver testimonios escritos
             <ArrowRight className="h-4 w-4" />

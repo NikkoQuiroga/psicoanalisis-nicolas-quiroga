@@ -89,7 +89,7 @@ export default function ProfessionalStory({ slug }) {
       <article itemScope itemType="https://schema.org/Article">
         <header className="relative overflow-hidden border-b border-black/10 bg-[#F1E9DC]">
           <img
-            src="/media/suminagashi-tinta-pensamiento.webp"
+            src="/media/suminagashi-fondo-960.webp" fetchPriority="low"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover opacity-[0.065] mix-blend-multiply"

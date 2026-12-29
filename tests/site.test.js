@@ -123,3 +123,28 @@ test("Sitemap, contenido, metadatos, enlaces internos y datos estructurados", ()
   }
   assert.equal(titles.size, urls.length);
 });
+
+test("Todas las páginas del sitemap se alcanzan desde la portada sin JavaScript", () => {
+  const paths = new Set(urls.map(url => new URL(url).pathname));
+  const reached = new Set(["/"]);
+  for (const path of reached) {
+    for (const [, href] of page(path).matchAll(/<a [^>]*href="([^"]+)"/g)) {
+      const url = new URL(href, SITE_URL + path);
+      if (url.origin === SITE_URL && paths.has(url.pathname)) reached.add(url.pathname);
+    }
+  }
+  assert.deepEqual(reached, paths);
+});
+
+test("Los servicios enlazan al profesional y el consultorio sin inventar una dirección", () => {
+  for (const path of ["/psicologo-olivos/", "/psicoanalisis-online/"]) {
+    const schemas = Array.from(page(path).matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
+    const practice = schemas.find(item => item["@type"] === "LocalBusiness");
+    const service = schemas.find(item => item["@type"] === "Service");
+    assert.equal(practice.address.addressLocality, "Olivos");
+    assert.ok(!practice.geo && !practice.address.streetAddress);
+    assert.equal(service["@id"], SITE_URL + path + "#service");
+    assert.ok(practice.makesOffer.some(offer => offer.itemOffered["@id"] === service["@id"]));
+    assert.equal(service.provider["@id"], schemas.find(item => item["@type"] === "Person")["@id"]);
+  }
+});

@@ -12,8 +12,8 @@ export default function Ubicacion() {
   return (
     <>
       <PageMeta
-        title="Psicólogo en Olivos | Ubicación del consultorio — Nicolás Quiroga"
-        description="Consultorio de Nicolás Quiroga, psicólogo en Olivos y psicoanalista clínico. Atención presencial en Vicente López y sesiones online."
+        title="Cómo llegar al consultorio en Olivos | Nicolás Quiroga"
+        description="Referencias para llegar al consultorio de Nicolás Quiroga en Vicente López, cerca de Av. del Libertador y la estación Olivos del tren Mitre, ramal Tigre."
       />
       <Helmet>
         <meta
@@ -30,7 +30,7 @@ export default function Ubicacion() {
             initial="hidden"
             animate="show"
           >
-            Mi consultorio en Olivos y la atención online
+            Cómo llegar al consultorio en Olivos
           </motion.h1>
           <motion.p
             className="mt-2 text-sumi/75 max-w-prose"
@@ -124,17 +124,18 @@ export default function Ubicacion() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.05 }}
           >
-            <h2 className="font-semibold">Mapa</h2>
+            <h2 className="font-semibold">Mapa de referencia</h2>
+            <p className="mt-2 text-sm">El mapa muestra la estación Olivos. Te paso la dirección del consultorio al confirmar el turno.</p>
             <div className="mt-3 aspect-[16/9] w-full overflow-hidden rounded-xl border border-black/5 bg-white">
               <iframe
-                title="Mapa del consultorio en Olivos"
+                title="Estación Olivos del tren Mitre"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=Olivos+Buenos+Aires&output=embed"
+                src="https://www.google.com/maps?q=Estacion+Olivos+Tren+Mitre+Buenos+Aires&output=embed"
               />
             </div>
           </motion.article>

@@ -1,6 +1,7 @@
 import { argentinaFee } from "./fees.js";
 
 export const clinicalTextOrder = [
+  "primera-sesion-psicologo",
   "diferencia-psicologo-psicoanalista-coach",
   "psicoanalisis-online-funciona",
   "angustia-existencial-sentido-de-la-vida",
@@ -10,6 +11,47 @@ export const clinicalTextOrder = [
 ];
 
 export const clinicalTexts = {
+  "primera-sesion-psicologo": {
+    slug: "primera-sesion-psicologo",
+    path: "/blog/primera-sesion-psicologo/",
+    title: "Qué decir en la primera sesión con un psicólogo | Nicolás Quiroga",
+    shortTitle: "¿Qué digo en la primera sesión con un psicólogo?",
+    description: "Cómo empezar si te quedás en blanco, qué puede preguntarte el psicólogo y qué conviene conversar antes de acordar otra entrevista.",
+    datePublished: "2026-12-28",
+    dateModified: "2026-12-28",
+    readingTime: "2 minutos",
+    keywords: ["primera sesión con un psicólogo", "primera entrevista", "psicoanálisis"],
+    lead: "Si lo primero que te sale es “en casa sabía perfectamente qué decirte y ahora me olvidé de todo”, empezá por ahí. Quizás te pregunte qué estabas haciendo en casa cuando pensaste en lo que querías contarme.",
+    sections: [
+      {
+        heading: "¿Tengo que contar toda mi historia?",
+        paragraphs: [
+          "Podés empezar por el momento en que decidiste pedir turno. Quizás venís pensando en separarte hace dos años y el martes, mientras hacías las compras, le pediste a un amigo el teléfono de un psicólogo. ¿Qué pasó ese martes?",
+          "A veces la respuesta es algo que parece insignificante. “Vi que estaba eligiendo el café que le gusta a él. Hace meses que vivo sola y sigo comprando ese café”. Ahí ya tenemos bastante de qué hablar."
+        ]
+      },
+      {
+        heading: "¿Qué me puede preguntar el psicólogo?",
+        paragraphs: [
+          "En ese ejemplo, a mí me daría curiosidad saber qué hiciste con el café. ¿Lo devolviste a la góndola? ¿Te lo llevaste? ¿Se te ocurrió llamarlo? Según lo que me cuentes, la conversación puede tomar caminos muy distintos.",
+          "También me interesa saber si hiciste terapia antes y cómo te fue. Si dejaste de ir porque sentías que tenías que llenar cada silencio, por ejemplo, saberlo desde el principio nos permite hablar de lo que esperás de mí."
+        ]
+      },
+      {
+        heading: "¿Y si hay algo que todavía me cuesta contar?",
+        paragraphs: [
+          "Podés decir “hay algo que tiene que ver con esto, pero hoy prefiero dejarlo acá”. También podés preguntarme por la confidencialidad y sus límites antes de entrar en detalles."
+        ]
+      },
+      {
+        heading: "Antes de acordar otra sesión",
+        paragraphs: [
+          "¿Con qué frecuencia nos veríamos? ¿Cuánto cuesta cada sesión? ¿Qué pasa si una semana tengo que cambiar el horario? Son preguntas que podés hacer en la primera entrevista o al pedir turno.",
+          "Y si al terminar te queda la impresión de que hablamos mucho del café y poco de la separación, me gustaría que me lo dijeras. Incluso si te acordás recién cuando llegás a casa."
+        ]
+      }
+    ]
+  },
   "diferencia-psicologo-psicoanalista-coach": {
     "slug": "diferencia-psicologo-psicoanalista-coach",
     "path": "/blog/diferencia-psicologo-psicoanalista-coach/",
@@ -55,10 +97,11 @@ export const clinicalTexts = {
     "slug": "psicoanalisis-online-funciona",
     "path": "/blog/psicoanalisis-online-funciona/",
     "title": "¿El psicoanálisis online funciona? | Nicolás Quiroga",
-    "shortTitle": "Psicoanálisis online",
+    shortTitle: "¿El psicoanálisis online funciona?",
+    related: { path: "/blog/primera-sesion-psicologo/", label: "Qué decir en la primera sesión con un psicólogo" },
     "description": "Cómo pensar el psicoanálisis online, cuándo puede funcionar y qué lugar tienen el encuadre, la palabra y la continuidad.",
     "datePublished": "2026-06-19",
-    "dateModified": "2026-12-15",
+    dateModified: "2026-12-29",
     "readingTime": "2 minutos",
     "keywords": [
       "psicoanálisis online",
@@ -182,10 +225,11 @@ export const clinicalTexts = {
     "slug": "insomnio-las-3-de-la-manana",
     "path": "/blog/insomnio-las-3-de-la-manana/",
     "title": "Insomnio: cuando la cabeza prende a las 3 de la mañana",
-    "shortTitle": "Insomnio y sobrepensamiento",
+    shortTitle: "¿Por qué me despierto a las tres de la mañana?",
+    related: { path: "/no-puedo-apagar-la-cabeza/", label: "Cuando los pensamientos aparecen antes de dormir" },
     "description": "Una lectura sobre insomnio, ansiedad nocturna y sobrepensamiento desde una orientación psicoanalítica.",
     "datePublished": "2026-06-25",
-    "dateModified": "2026-10-14",
+    dateModified: "2026-12-29",
     "readingTime": "2 minutos",
     "keywords": [
       "insomnio",
